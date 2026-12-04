@@ -29,6 +29,7 @@
 | 平台接口与网页接入 | 已完成 | [接口实现](algorithms/api.py)与[方法配置](public/methods/group_53_a053_audio_watermark.json)；验证嵌入、WAV 下载、盲提取及报告下载 |
 | MPI 分帧处理 | 已完成 | [MPI 入口](algorithms/src/mpi_watermark.py)；在华为云 ECS 上完成 1、2、4 进程重复计时 |
 | 论文鲁棒性结果复现 | 部分完成 | [批量实验入口](algorithms/run_experiments.py)与[多曲目结果](algorithms/results/five_music_results.csv)；已测试加噪、MP3 重编码和采样移位，部分结果仍与论文有差距 |
+| 实验性鲁棒水印 | 已完成命令行原型 | [DCT 能量比水印](algorithms/src/robust_watermark.py)，带同步字和重复校验；验证 MP3 重编码、样本移位和白噪声 |
 
 ## 4. 输入、输出与参数
 
@@ -127,12 +128,13 @@ pnpm install --frozen-lockfile --ignore-scripts
 - **五首音乐替代样本。** 每首嵌入 5,444 位，使用 0.20 校准余量时，无攻击 BER 均为 0%，SNR 为 33.41–50.41 dB。128 kbps MP3 重编码和右移 5 个采样点的平均 BER 分别为 47.42% 和 40.10%。[逐曲目 CSV](algorithms/results/five_music_results.csv) · [实验设置](algorithms/README.md#多曲目对照)
 - **帧对齐对照。** 五首曲目在校准余量 0.20 时，已知偏移回移后平均 BER 从 40.10% 降到 0%；MP3 的估计偏移为 0，BER 仍为 47.42%。回移用于诊断帧边界对盲提取的影响。[复现实验与结果](algorithms/README.md#帧对齐与量化步长对照)
 - **FrCT 与量化步长对照。** 在平台样例上，FrCT 阶数取 0 和 0.2 时，三种校准模式的输出 WAV 分别一致。五首曲目的短片段中，增大量化步长降低了白噪声和移位后的误码，也降低了 SNR，MP3 平均 BER 未改善。平台保留默认步长 0.20。[逐组原始结果](algorithms/results/a053-reproduction-diagnostics.json)
+- **实验性鲁棒水印。** 五首曲目的 20 个 8 秒片段在 128 kbps MP3 往返转换后，实验版均恢复全部 32 位，原复现版完整恢复 1 段。1.5 dB 量化时，64 kbps 后再右移 50 点也成功恢复 20 段。实验版以更低容量和更低 SNR 换取抗压缩能力，32 kbps 下仍可能拒绝输出。[实验方法与限制](algorithms/README.md#实验性鲁棒水印)
 - **华为云 MPI 实测。** 同一段 60 秒爵士样本使用 1、2、4 进程各测三次，9 次均恢复全部 5,444 位，输出 WAV 的 SHA-256 一致。4 进程的嵌入中位耗时由 54.38 秒降至 14.15 秒（3.84×），提取由 14.27 秒降至 3.79 秒（3.77×）。[原始计时 JSON](algorithms/results/a053-huawei-mpi-summary.json) · [复现条件与计时口径](algorithms/README.md#华为云-ecs-重复计时)
 
 ## 8. 验证与已知限制
 
 - **批量提取。** 在一段 60 秒爵士样本上，逐帧和批处理恢复的 5,444 位完全一致。单线程提取核心的 CPU 时间中位数由 16.03 秒降到 0.287 秒。既有华为云 MPI 计时使用早期实现。
-- **Python 与 MPI 验证。** 21 项 Python 测试通过。平台样例使用 1、2 个 MPI 进程各运行一次，均恢复了 725/725 位，两个输出 WAV 的 SHA-256 一致。
+- **Python 与 MPI 验证。** 24 项 Python 测试通过。平台样例使用 1、2 个 MPI 进程各运行一次，均恢复了 725/725 位，两个输出 WAV 的 SHA-256 一致。
 - **前端检查。** `npm test` 的 6 项测试全部通过，`npm run build` 通过，本组方法 JSON 通过平台配置校验。
 - **实际处理。** 已在本地 Vite 与 Python 服务验证样例加载、嵌入、WAV 下载、盲提取和报告下载。华为云 ECS 上的本机 HTTP 闭环也恢复了全部 32 位及文字 `A053`。
 - **接口可用性。** 当前配置指向运行机器的 `127.0.0.1:8000`。评审可按第 5、6 节在本机启动，也可通过 SSH 端口转发访问已启动的服务。
@@ -159,4 +161,6 @@ Windows CMD 下的 Python 测试命令为 `.venv\Scripts\python.exe -m unittest 
 - [五首音乐实验明细](algorithms/results/five_music_results.csv)
 - [华为云 MPI 重复计时记录](algorithms/results/a053-huawei-mpi-summary.json)
 - [新增复现实验原始记录](algorithms/results/a053-reproduction-diagnostics.json)
+- [实验性鲁棒水印及复跑命令](algorithms/README.md#实验性鲁棒水印)
+- [鲁棒方案逐片段对照](algorithms/results/a053-robustness-comparison.json)
 - [本组方法配置](public/methods/group_53_a053_audio_watermark.json)

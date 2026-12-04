@@ -1,0 +1,5480 @@
+{
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "payload_seed": 8053,
+  "clip_seconds": 8,
+  "payload_bytes": 4,
+  "music": [
+    {
+      "file": "jazz_60s.wav",
+      "sha256": "1bca456dbc4e68d4d91b0f7a7e6485beaf568f8890dc2862a6be2b6d6640a519",
+      "cases": [
+        {
+          "clip_start_seconds": 10,
+          "payload_hex": "888ca703",
+          "a053": {
+            "snr_db": 52.34897124342004,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 15
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 18
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 16
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 20
+              },
+              "shift_+5": {
+                "wrong_bits": 12
+              },
+              "shift_-5": {
+                "wrong_bits": 11
+              },
+              "shift_+50": {
+                "wrong_bits": 15
+              },
+              "shift_-50": {
+                "wrong_bits": 18
+              },
+              "shift_+150": {
+                "wrong_bits": 19
+              },
+              "awgn_30_db": {
+                "wrong_bits": 3
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 32.55469783211932,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999450485919
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9991165717026986
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9223302200933081
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9223302200933081
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8703804507141502
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999450485919
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999450485919
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999450485919
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999450485919
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.996231603070959
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 30.479424953157835,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999870423248
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9995294322629014
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.958771054146778
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.958771054146778
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9503222278981872
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999870423248
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999870423248
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999870423248
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999870423248
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999870423248
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9983668465998994
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 27.804703261525944,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999836545175
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.999774946041273
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9718987473562697
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9718987473562697
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.96745116507621
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999836545175
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999836545175
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999836545175
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999836545175
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9990132750573467
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 20,
+          "payload_hex": "c920bffd",
+          "a053": {
+            "snr_db": 58.231506377870076,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 20
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 17
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 14
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 24
+              },
+              "shift_+5": {
+                "wrong_bits": 18
+              },
+              "shift_-5": {
+                "wrong_bits": 9
+              },
+              "shift_+50": {
+                "wrong_bits": 19
+              },
+              "shift_-50": {
+                "wrong_bits": 16
+              },
+              "shift_+150": {
+                "wrong_bits": 18
+              },
+              "awgn_30_db": {
+                "wrong_bits": 0
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 33.363426760517584,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999998959514399
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9989419297922194
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8927242943948096
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.8927242943948096
+                },
+                "mp3_32_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999998959514399
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999998959514399
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999998959514399
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999998959514399
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9852732117850811
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 29.741738337367604,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999830279055
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9994985930857688
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9062799227883005
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9062799227883005
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8932476602251047
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999830279055
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999830279055
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999830279055
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999830279055
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999830279055
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9935326095597709
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 26.52885565415865,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999840090305
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9991689961002655
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9255961846175702
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9255961846175702
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.92446214150544
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999840090305
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999840090305
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999840090305
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999840090305
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.996546593184684
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 30,
+          "payload_hex": "960b9875",
+          "a053": {
+            "snr_db": 64.67342487035464,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 14
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 16
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 13
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 11
+              },
+              "shift_+5": {
+                "wrong_bits": 21
+              },
+              "shift_-5": {
+                "wrong_bits": 14
+              },
+              "shift_+50": {
+                "wrong_bits": 18
+              },
+              "shift_-50": {
+                "wrong_bits": 19
+              },
+              "shift_+150": {
+                "wrong_bits": 15
+              },
+              "awgn_30_db": {
+                "wrong_bits": 2
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 33.40075702365002,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999849066646
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9994387107806186
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8995780043325196
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.8995780043325196
+                },
+                "mp3_32_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999849066646
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999849066646
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999849066646
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999849066646
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9975281877392081
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 29.32761355459629,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999912452822
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9998920809985542
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9479117552950741
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9479117552950741
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8969841660735889
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999912452822
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999912452822
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999912452822
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999912452822
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999912452822
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9988216178139767
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 27.0519629205179,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999942306065
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.999861539109821
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9757185327726452
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9757185327726452
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9513038554420871
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999942306065
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999942306065
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999942306065
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999942306065
+                },
+                "shift_+150": {
+                  "rejected": "payload checksum failed"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9993913324804781
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 40,
+          "payload_hex": "e733e335",
+          "a053": {
+            "snr_db": 56.089610641701206,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 26
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 24
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 18
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 22
+              },
+              "shift_+5": {
+                "wrong_bits": 17
+              },
+              "shift_-5": {
+                "wrong_bits": 11
+              },
+              "shift_+50": {
+                "wrong_bits": 16
+              },
+              "shift_-50": {
+                "wrong_bits": 16
+              },
+              "shift_+150": {
+                "wrong_bits": 16
+              },
+              "awgn_30_db": {
+                "wrong_bits": 0
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 33.990923006272176,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999425559971
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9946376200110975
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.884304707200707
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.884304707200707
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7101046491803883
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999425559971
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999425559971
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999425559971
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999425559971
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9907894610192596
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 30.447460862303185,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999720636321
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9979110532508165
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9450439021791666
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9450439021791666
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.772750341224837
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999720636321
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999720636321
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999720636321
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999720636321
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999720636321
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9957371074244009
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 27.064972926184943,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999782452444
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9989705113614409
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.951914074003866
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.951914074003866
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8875985443540305
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999782452444
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999782452444
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999782452444
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999782452444
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9975440051679227
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pop_60s.wav",
+      "sha256": "1c4beac868a0940e3342a268c83533310f023609a74e910cfa062365e4d3dbc3",
+      "cases": [
+        {
+          "clip_start_seconds": 10,
+          "payload_hex": "1f0c200d",
+          "a053": {
+            "snr_db": 58.62950786783678,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 19
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 15
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 17
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 18
+              },
+              "shift_+5": {
+                "wrong_bits": 15
+              },
+              "shift_-5": {
+                "wrong_bits": 14
+              },
+              "shift_+50": {
+                "wrong_bits": 16
+              },
+              "shift_-50": {
+                "wrong_bits": 17
+              },
+              "shift_+150": {
+                "wrong_bits": 12
+              },
+              "awgn_30_db": {
+                "wrong_bits": 1
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 32.22484456027546,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999916702735
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9998040761023561
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9390456122782254
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9390456122782254
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.916548581494645
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999916702735
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999916702735
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999916702735
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999916702735
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9983629686489464
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 28.293371393384383,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999566598594
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9998902301410761
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.941695048332716
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.941695048332716
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9778089769553171
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999566598594
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999566598594
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999566598594
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999566598594
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999566598594
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9992811631460612
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 26.658470030676927,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999977658701
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999554708299645
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9800586981665973
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9800586981665973
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9880086630854737
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999977658701
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999977658701
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999977658701
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999977658701
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9995932471511726
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 20,
+          "payload_hex": "fcdb6b85",
+          "a053": {
+            "snr_db": 62.651373792448396,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 13
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 16
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 13
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 18
+              },
+              "shift_+5": {
+                "wrong_bits": 16
+              },
+              "shift_-5": {
+                "wrong_bits": 16
+              },
+              "shift_+50": {
+                "wrong_bits": 16
+              },
+              "shift_-50": {
+                "wrong_bits": 17
+              },
+              "shift_+150": {
+                "wrong_bits": 16
+              },
+              "awgn_30_db": {
+                "wrong_bits": 1
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 32.09113440593287,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999933496246
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9991141108312275
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8820706847374316
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.8820706847374316
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8622698039252555
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999933496246
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999933496246
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999933496246
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999933496246
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.998409887895341
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 28.12412625639935,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999975029431
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9993820292161943
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9654018381973267
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9654018381973267
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9173030606181343
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999975029431
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999975029431
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999975029431
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999975029431
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999975029431
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9993414804690751
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 25.960209671242858,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999977050196
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.999761444247336
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9759571667115975
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9759571667115975
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9411218523055083
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999977050196
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999977050196
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999977050196
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999977050196
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9995952567381573
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 30,
+          "payload_hex": "5c69b943",
+          "a053": {
+            "snr_db": 59.753737657194854,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 16
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 19
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 14
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 15
+              },
+              "shift_+5": {
+                "wrong_bits": 15
+              },
+              "shift_-5": {
+                "wrong_bits": 14
+              },
+              "shift_+50": {
+                "wrong_bits": 21
+              },
+              "shift_-50": {
+                "wrong_bits": 18
+              },
+              "shift_+150": {
+                "wrong_bits": 18
+              },
+              "awgn_30_db": {
+                "wrong_bits": 0
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 32.31745243244256,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999906281068
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9995135238911251
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9455743035215755
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9455743035215755
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.837102582887436
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999906281068
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999906281068
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999906281068
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999906281068
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9990501816665996
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 28.979974062115538,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999961538546
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9993374919978112
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9550279073310222
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9550279073310222
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9126104421809244
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999961538546
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999961538546
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999961538546
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999961538546
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999961538546
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9995870009134386
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 25.91834162719122,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999978072148
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9994746250508869
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9764163881993473
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9764163881993473
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9458129129994157
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999978072148
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999978072148
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999978072148
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999978072148
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9997537485213976
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 40,
+          "payload_hex": "76879511",
+          "a053": {
+            "snr_db": 68.31744459797214,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 18
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 16
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 16
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 20
+              },
+              "shift_+5": {
+                "wrong_bits": 11
+              },
+              "shift_-5": {
+                "wrong_bits": 15
+              },
+              "shift_+50": {
+                "wrong_bits": 15
+              },
+              "shift_-50": {
+                "wrong_bits": 14
+              },
+              "shift_+150": {
+                "wrong_bits": 19
+              },
+              "awgn_30_db": {
+                "wrong_bits": 18
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 39.17505409899249,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999740414676
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9897321227170377
+                },
+                "mp3_64_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "rejected": "payload checksum failed"
+                },
+                "mp3_32_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999740414676
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999740414676
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999740414676
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999740414676
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9878664719782125
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 35.755542282762406,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999891425044
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9919867408045764
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9597344561854237
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9597344561854237
+                },
+                "mp3_32_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999891425044
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999891425044
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999891425044
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999891425044
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999891425044
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9944632037609041
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 33.293781099921716,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999965085375
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9963761837915049
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9722311122257915
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9722311122257915
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9143160248485308
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999965085375
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999965085375
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999965085375
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999965085375
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9970065266672141
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hip_60s.wav",
+      "sha256": "48f1608ad87592bf230b1644370ca82e790885c8ae62e96b33711e555bdf5e35",
+      "cases": [
+        {
+          "clip_start_seconds": 10,
+          "payload_hex": "5b3359f2",
+          "a053": {
+            "snr_db": 62.81385040715503,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 16
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 20
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 18
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 17
+              },
+              "shift_+5": {
+                "wrong_bits": 12
+              },
+              "shift_-5": {
+                "wrong_bits": 16
+              },
+              "shift_+50": {
+                "wrong_bits": 15
+              },
+              "shift_-50": {
+                "wrong_bits": 12
+              },
+              "shift_+150": {
+                "wrong_bits": 16
+              },
+              "awgn_30_db": {
+                "wrong_bits": 1
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 37.11512456070585,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999719094607
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9994027433139115
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8999859006307969
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.8999859006307969
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.5819041922443077
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999719094607
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999719094607
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999719094607
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999719094607
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9938421718438248
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 34.12061165722261,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999784478921
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9997048317439967
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9240952193011441
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9240952193011441
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7977764474464023
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999784478921
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999784478921
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999784478921
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999784478921
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999784478921
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9971448958437261
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 32.195146173436584,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999953495182
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9998281151958586
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9507152368869821
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9507152368869821
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8622819807079998
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999953495182
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999953495182
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999953495182
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999953495182
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9983594526363685
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 20,
+          "payload_hex": "04f065f0",
+          "a053": {
+            "snr_db": 73.6856179153138,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 15
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 15
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 17
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 16
+              },
+              "shift_+5": {
+                "wrong_bits": 16
+              },
+              "shift_-5": {
+                "wrong_bits": 16
+              },
+              "shift_+50": {
+                "wrong_bits": 18
+              },
+              "shift_-50": {
+                "wrong_bits": 14
+              },
+              "shift_+150": {
+                "wrong_bits": 13
+              },
+              "awgn_30_db": {
+                "wrong_bits": 15
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 41.87756681676213,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999916955872584
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9921611674125184
+                },
+                "mp3_64_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "rejected": "payload checksum failed"
+                },
+                "mp3_32_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999916955872584
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999916955872584
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999916955872584
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999916955872584
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9374551646670622
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 39.03422927553319,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.99999984779245
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.997070099852923
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8718555590482787
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.8718555590482787
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7810563935058376
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.99999984779245
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.99999984779245
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.99999984779245
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.99999984779245
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.99999984779245
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9706068976314395
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 37.4653398959994,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999979320467125
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9991286093521821
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9374920517883748
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9374920517883748
+                },
+                "mp3_32_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999979320467125
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999979320467125
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999979320467125
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999979320467125
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9845772963563887
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 30,
+          "payload_hex": "5f05cbda",
+          "a053": {
+            "snr_db": 72.55376038734322,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 14
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 16
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 20
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 15
+              },
+              "shift_+5": {
+                "wrong_bits": 17
+              },
+              "shift_-5": {
+                "wrong_bits": 19
+              },
+              "shift_+50": {
+                "wrong_bits": 13
+              },
+              "shift_-50": {
+                "wrong_bits": 15
+              },
+              "shift_+150": {
+                "wrong_bits": 18
+              },
+              "awgn_30_db": {
+                "wrong_bits": 11
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 42.00815020296689,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999996085123097
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.99118083446823
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.6933410025070877
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.6933410025070877
+                },
+                "mp3_32_kbps": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999996085123097
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999996085123097
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999996085123097
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999996085123097
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8761929122396336
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 38.889191638891205,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999998844883825
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9969830599330511
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8387021057365516
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.8387021057365516
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.5606676900502208
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999998844883825
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999998844883825
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999998844883825
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999998844883825
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999998844883825
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9446184460613305
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 35.60142771347466,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999074368386
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9965511232260396
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8496772295736107
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.8496772295736107
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.6537292107829329
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999074368386
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999074368386
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999074368386
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999074368386
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9596463924473523
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 40,
+          "payload_hex": "f2ac29c9",
+          "a053": {
+            "snr_db": 41.5380125788528,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 6
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 10
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 8
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 7
+              },
+              "shift_+5": {
+                "wrong_bits": 5
+              },
+              "shift_-5": {
+                "wrong_bits": 5
+              },
+              "shift_+50": {
+                "wrong_bits": 9
+              },
+              "shift_-50": {
+                "wrong_bits": 11
+              },
+              "shift_+150": {
+                "wrong_bits": 13
+              },
+              "awgn_30_db": {
+                "wrong_bits": 7
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 40.31227729172968,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999980581178278
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9902400470503296
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8023604375253989
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.8023604375253989
+                },
+                "mp3_32_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999980581178278
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999980581178278
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999980581178278
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999980581178278
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8026802977550421
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 37.33670699798096,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999985161628079
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9930823710009145
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8612915037940282
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.8612915037940282
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7513112309691874
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999985161628079
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999985161628079
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999985161628079
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999985161628079
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999985161628079
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8628314424394036
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 33.65288427432724,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999997909407244
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9962085393455838
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9602941273427069
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9602941273427069
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8337533545499026
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999997909407244
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999997909407244
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999997909407244
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999997909407244
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9224022506492138
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "rock_60s.wav",
+      "sha256": "0ec007ddf82f248be6daec4e07a3ffcfb8f4d968612d9cd846017a94b3231155",
+      "cases": [
+        {
+          "clip_start_seconds": 10,
+          "payload_hex": "9220177d",
+          "a053": {
+            "snr_db": 52.19445564868893,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 16
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 17
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 10
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 17
+              },
+              "shift_+5": {
+                "wrong_bits": 9
+              },
+              "shift_-5": {
+                "wrong_bits": 8
+              },
+              "shift_+50": {
+                "wrong_bits": 16
+              },
+              "shift_-50": {
+                "wrong_bits": 12
+              },
+              "shift_+150": {
+                "wrong_bits": 13
+              },
+              "awgn_30_db": {
+                "wrong_bits": 0
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 42.241870255323704,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999998518263425
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9845382998328105
+                },
+                "mp3_64_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "rejected": "payload checksum failed"
+                },
+                "mp3_32_kbps": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999998518263425
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999998518263425
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999998518263425
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999998518263425
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9852884990973942
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 38.45399969099334,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999544753074
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.995785848489595
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8291386207708203
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.8291386207708203
+                },
+                "mp3_32_kbps": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999544753074
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999544753074
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999544753074
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999544753074
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999544753074
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9933666047014974
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 35.88345721747256,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999635011116
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9972691313726013
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9116447528753505
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9116447528753505
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.6853624595850437
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999635011116
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999635011116
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999635011116
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999635011116
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9961852032777331
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 20,
+          "payload_hex": "f9d377f1",
+          "a053": {
+            "snr_db": 49.007728057340785,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 15
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 20
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 16
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 14
+              },
+              "shift_+5": {
+                "wrong_bits": 10
+              },
+              "shift_-5": {
+                "wrong_bits": 17
+              },
+              "shift_+50": {
+                "wrong_bits": 18
+              },
+              "shift_-50": {
+                "wrong_bits": 18
+              },
+              "shift_+150": {
+                "wrong_bits": 18
+              },
+              "awgn_30_db": {
+                "wrong_bits": 0
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 40.766551479145534,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999876049380217
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.990595171985695
+                },
+                "mp3_64_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "rejected": "payload checksum failed"
+                },
+                "mp3_32_kbps": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999876049380217
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999876049380217
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999876049380217
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999876049380217
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9666132679011271
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 37.59635891894466,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999996968872629
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9971740784022146
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7969881556252824
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.7969881556252824
+                },
+                "mp3_32_kbps": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999996968872629
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999996968872629
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999996968872629
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999996968872629
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999996968872629
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9838581603818799
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 35.31632311316579,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999968856949822
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9972481813393644
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9100675529284677
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9100675529284677
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.6627851221751991
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999968856949822
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999968856949822
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999968856949822
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999968856949822
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9926138303382211
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 30,
+          "payload_hex": "84393f84",
+          "a053": {
+            "snr_db": 61.17813519059034,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 16
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 14
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 15
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 9
+              },
+              "shift_+5": {
+                "wrong_bits": 16
+              },
+              "shift_-5": {
+                "wrong_bits": 14
+              },
+              "shift_+50": {
+                "wrong_bits": 16
+              },
+              "shift_-50": {
+                "wrong_bits": 18
+              },
+              "shift_+150": {
+                "wrong_bits": 14
+              },
+              "awgn_30_db": {
+                "wrong_bits": 1
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 37.17527097262654,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999746964902
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9898786148474205
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7992959879938434
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.7992959879938434
+                },
+                "mp3_32_kbps": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999746964902
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999746964902
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999746964902
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999746964902
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9930918120337837
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 34.10059277739599,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999784995411
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9927988899319714
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.863037561342917
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.863037561342917
+                },
+                "mp3_32_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999784995411
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999784995411
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999784995411
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999784995411
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999784995411
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9969437280997157
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 32.6608127112437,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999900014603
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.997980363283256
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9355080400019149
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9355080400019149
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7788410401432213
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999900014603
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999900014603
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999900014603
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999900014603
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9981931354880195
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 40,
+          "payload_hex": "0caeda40",
+          "a053": {
+            "snr_db": 63.395112986391844,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 16
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 16
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 18
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 18
+              },
+              "shift_+5": {
+                "wrong_bits": 15
+              },
+              "shift_-5": {
+                "wrong_bits": 15
+              },
+              "shift_+50": {
+                "wrong_bits": 11
+              },
+              "shift_-50": {
+                "wrong_bits": 16
+              },
+              "shift_+150": {
+                "wrong_bits": 17
+              },
+              "awgn_30_db": {
+                "wrong_bits": 5
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 37.47717705351193,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999670491616
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9930435121865703
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7494841952788087
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.7494841952788087
+                },
+                "mp3_32_kbps": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999670491616
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999670491616
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999670491616
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999670491616
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.992632505800048
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 33.88053520265468,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999864422704
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9967613389182503
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9026738196046211
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9026738196046211
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.6715537007172584
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999864422704
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999864422704
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999864422704
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999864422704
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999864422704
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9967776314634974
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 30.960368287633386,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999936363022
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9977055410873391
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9433390418215332
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9433390418215332
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7604656359008355
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999936363022
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999936363022
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999936363022
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999936363022
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9981707182139232
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "dance_60s.wav",
+      "sha256": "1fe4c33fba82de667440c647ca4db6b223dbfbb91790ca3614836eab508b06ae",
+      "cases": [
+        {
+          "clip_start_seconds": 10,
+          "payload_hex": "2a381380",
+          "a053": {
+            "snr_db": 67.44570873834098,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 18
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 16
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 19
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 15
+              },
+              "shift_+5": {
+                "wrong_bits": 15
+              },
+              "shift_-5": {
+                "wrong_bits": 13
+              },
+              "shift_+50": {
+                "wrong_bits": 15
+              },
+              "shift_-50": {
+                "wrong_bits": 13
+              },
+              "shift_+150": {
+                "wrong_bits": 16
+              },
+              "awgn_30_db": {
+                "wrong_bits": 10
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 36.064180372751736,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999994660806715
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9697727713839948
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8438517699328677
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.8438517699328677
+                },
+                "mp3_32_kbps": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999994660806715
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999994660806715
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999994660806715
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999994660806715
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9400594904242998
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 33.001042209295846,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.999999797710646
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9844072892801196
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9477165989149616
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9477165989149616
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7395666041405163
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.999999797710646
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.999999797710646
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.999999797710646
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.999999797710646
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.999999797710646
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9637367599135594
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 29.99049581652331,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999984340928312
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.994874940389956
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.94427249650327
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.94427249650327
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9045411709944359
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999984340928312
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999984340928312
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999984340928312
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999984340928312
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9853827215422443
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 20,
+          "payload_hex": "5da30097",
+          "a053": {
+            "snr_db": 68.77381665107292,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 11
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 16
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 19
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 13
+              },
+              "shift_+5": {
+                "wrong_bits": 9
+              },
+              "shift_-5": {
+                "wrong_bits": 15
+              },
+              "shift_+50": {
+                "wrong_bits": 17
+              },
+              "shift_-50": {
+                "wrong_bits": 19
+              },
+              "shift_+150": {
+                "wrong_bits": 20
+              },
+              "awgn_30_db": {
+                "wrong_bits": 15
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 39.62247608746344,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999997608080318
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9837043628761534
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8519915271517484
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.8519915271517484
+                },
+                "mp3_32_kbps": {
+                  "rejected": "payload checksum failed"
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999997608080318
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999997608080318
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999997608080318
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999997608080318
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9465772972657075
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 35.58605643989771,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999054876277
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9914290600754295
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9340347843742784
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9340347843742784
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8514422428117364
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999054876277
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999054876277
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999054876277
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999054876277
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999054876277
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9718475521020045
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 33.308822121139045,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999589543633
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9927890850182922
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9615439123747473
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9615439123747473
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9194689400403674
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999589543633
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999589543633
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999589543633
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999589543633
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9848411919930217
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 30,
+          "payload_hex": "1b29e1c3",
+          "a053": {
+            "snr_db": 31.523633043205976,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 0
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 0
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 2
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 0
+              },
+              "shift_+5": {
+                "wrong_bits": 0
+              },
+              "shift_-5": {
+                "wrong_bits": 0
+              },
+              "shift_+50": {
+                "wrong_bits": 1
+              },
+              "shift_-50": {
+                "wrong_bits": 2
+              },
+              "shift_+150": {
+                "wrong_bits": 4
+              },
+              "awgn_30_db": {
+                "wrong_bits": 0
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 36.69986474904659,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999922115798123
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9992398868567585
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9422968955714823
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9422968955714823
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7984595857070578
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999922115798123
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999922115798123
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999922115798123
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999922115798123
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9791645469340278
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 33.17996057271231,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999963107329991
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9995813379791759
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9711039840392763
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9711039840392763
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8708916794783214
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999963107329991
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999963107329991
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999963107329991
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999963107329991
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999963107329991
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9907460836861532
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 30.511142958852684,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999981741074735
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9998705397569193
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9850476333698365
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9850476333698365
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9109691578063666
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999981741074735
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999981741074735
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999981741074735
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999981741074735
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9944553518469618
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 40,
+          "payload_hex": "99aa14e0",
+          "a053": {
+            "snr_db": 49.87850341990424,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 8
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 15
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 11
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 12
+              },
+              "shift_+5": {
+                "wrong_bits": 11
+              },
+              "shift_-5": {
+                "wrong_bits": 9
+              },
+              "shift_+50": {
+                "wrong_bits": 15
+              },
+              "shift_-50": {
+                "wrong_bits": 14
+              },
+              "shift_+150": {
+                "wrong_bits": 11
+              },
+              "awgn_30_db": {
+                "wrong_bits": 1
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 32.170285126585156,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999663376604
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9983628680908833
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9464389385427378
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9464389385427378
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8293948579030194
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999663376604
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999663376604
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999663376604
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999663376604
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9982929913365298
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 256,
+              "unmarked_false_accept": false,
+              "snr_db": 28.394764856028402,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999905510422
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9983681695572949
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9712728788336691
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9712728788336691
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9077813588801231
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999905510422
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999905510422
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999905510422
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999905510422
+                },
+                "shift_+150": {
+                  "wrong_bits": 0,
+                  "lag_samples": 150,
+                  "sync_score": 0.9999999905510422
+                },
+                "awgn_30_db": {
+                  "rejected": "payload checksum failed"
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 25.87244989110667,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999938006291
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9994689526473113
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9852791307395437
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9852791307395437
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9529682936963962
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999938006291
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999938006291
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999938006291
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999938006291
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "rejected": "payload checksum failed"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aria": [
+    {
+      "file": "a053_aria_60s.wav",
+      "sha256": "288da02a061515692f432add4e1d56936ff9c62c0f6f9d7082b7208df6bcb51a",
+      "cases": [
+        {
+          "clip_start_seconds": 10,
+          "payload_hex": "888ca703",
+          "a053": {
+            "snr_db": 36.43166987492057,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 0
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 1
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 5
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 0
+              },
+              "shift_+5": {
+                "wrong_bits": 0
+              },
+              "shift_-5": {
+                "wrong_bits": 0
+              },
+              "shift_+50": {
+                "wrong_bits": 3
+              },
+              "shift_-50": {
+                "wrong_bits": 2
+              },
+              "shift_+150": {
+                "wrong_bits": 9
+              },
+              "awgn_30_db": {
+                "wrong_bits": 0
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 32.40999880385453,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9998903309976523
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9996937954626061
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9792617317878045
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9792617317878045
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8288715127790203
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9998903309976523
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9998903309976523
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9998903309976523
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9998903309976523
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.982170987754132
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 27.06954136318211,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999995534647305
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9998065415652158
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9924745750404799
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9924745750404799
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8912921490909675
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999995534647305
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999995534647305
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999995534647305
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999995534647305
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9927810687779928
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 25.093604903863703,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.999999739448156
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999201122792446
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9948630383875338
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9948630383875338
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9544066040664123
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.999999739448156
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.999999739448156
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.999999739448156
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.999999739448156
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.995513320021283
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 20,
+          "payload_hex": "c920bffd",
+          "a053": {
+            "snr_db": 25.41019824966547,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 0
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 0
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 3
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 0
+              },
+              "shift_+5": {
+                "wrong_bits": 0
+              },
+              "shift_-5": {
+                "wrong_bits": 0
+              },
+              "shift_+50": {
+                "wrong_bits": 1
+              },
+              "shift_-50": {
+                "wrong_bits": 0
+              },
+              "shift_+150": {
+                "wrong_bits": 5
+              },
+              "awgn_30_db": {
+                "wrong_bits": 0
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 31.536576523142482,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.999994456775579
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9998462754511346
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9973258925300491
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9973258925300491
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.895708263841737
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.999994456775579
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.999994456775579
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.999994456775579
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.999994456775579
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9909230784281923
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 26.982817526089118,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.999996376075185
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.999938399626841
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9982557224042135
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9982557224042135
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9150107315369955
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.999996376075185
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.999996376075185
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.999996376075185
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.999996376075185
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.995989490150927
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 25.107135334031625,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999994261131964
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999637802109491
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9976353779752024
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9976353779752024
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9531587953933633
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999994261131964
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999994261131964
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999994261131964
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999994261131964
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9975958461169404
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 30,
+          "payload_hex": "960b9875",
+          "a053": {
+            "snr_db": 35.648008030637676,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 5
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 5
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 14
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 10
+              },
+              "shift_+5": {
+                "wrong_bits": 0
+              },
+              "shift_-5": {
+                "wrong_bits": 0
+              },
+              "shift_+50": {
+                "wrong_bits": 10
+              },
+              "shift_-50": {
+                "wrong_bits": 6
+              },
+              "shift_+150": {
+                "wrong_bits": 9
+              },
+              "awgn_30_db": {
+                "wrong_bits": 0
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 32.58505672640963,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999985717462995
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9998457753981235
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9710030479898238
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9710030479898238
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7928526572319378
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999985717462995
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999985717462995
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999985717462995
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999985717462995
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9965185469133062
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 27.075047094936522,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999001347795
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9998596253495969
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9880572481065517
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9880572481065517
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8861552088389196
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999001347795
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999001347795
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999001347795
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999001347795
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9984470566599606
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 25.128876168981083,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999999509239945
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999816412283331
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9952908261844259
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9952908261844259
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9327886458282647
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999999509239945
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999999509239945
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999999509239945
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999999509239945
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9991475930237123
+                }
+              }
+            }
+          ]
+        },
+        {
+          "clip_start_seconds": 40,
+          "payload_hex": "e733e335",
+          "a053": {
+            "snr_db": 26.533869177034916,
+            "attacks": {
+              "clean": {
+                "wrong_bits": 0
+              },
+              "mp3_128_kbps": {
+                "wrong_bits": 2
+              },
+              "mp3_64_kbps": {
+                "wrong_bits": 0
+              },
+              "mp3_64_kbps_shift_+50": {
+                "wrong_bits": 6
+              },
+              "mp3_32_kbps": {
+                "wrong_bits": 2
+              },
+              "shift_+5": {
+                "wrong_bits": 0
+              },
+              "shift_-5": {
+                "wrong_bits": 0
+              },
+              "shift_+50": {
+                "wrong_bits": 1
+              },
+              "shift_-50": {
+                "wrong_bits": 3
+              },
+              "shift_+150": {
+                "wrong_bits": 4
+              },
+              "awgn_30_db": {
+                "wrong_bits": 0
+              }
+            }
+          },
+          "experimental": [
+            {
+              "step_db": 1.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 30.79275338977448,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999707441517014
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9997910920880582
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9911268323494148
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9911268323494148
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.7951017760169053
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999707441517014
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999707441517014
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999707441517014
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999707441517014
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9948675738795392
+                }
+              }
+            },
+            {
+              "step_db": 1.5,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 27.64425851818548,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999993738272839
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999366080356591
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9984077882965345
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9984077882965345
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8879555947228371
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999993738272839
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999993738272839
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999993738272839
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999993738272839
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9972531853600624
+                }
+              }
+            },
+            {
+              "step_db": 2.0,
+              "max_shift": 64,
+              "unmarked_false_accept": false,
+              "snr_db": 24.609993337741493,
+              "attacks": {
+                "clean": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999966630972673
+                },
+                "mp3_128_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9999755659602116
+                },
+                "mp3_64_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.9980037673006512
+                },
+                "mp3_64_kbps_shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9980037673006512
+                },
+                "mp3_32_kbps": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.8900010091837495
+                },
+                "shift_+5": {
+                  "wrong_bits": 0,
+                  "lag_samples": 5,
+                  "sync_score": 0.9999966630972673
+                },
+                "shift_-5": {
+                  "wrong_bits": 0,
+                  "lag_samples": -5,
+                  "sync_score": 0.9999966630972673
+                },
+                "shift_+50": {
+                  "wrong_bits": 0,
+                  "lag_samples": 50,
+                  "sync_score": 0.9999966630972673
+                },
+                "shift_-50": {
+                  "wrong_bits": 0,
+                  "lag_samples": -50,
+                  "sync_score": 0.9999966630972673
+                },
+                "shift_+150": {
+                  "rejected": "sync score is below the detection threshold"
+                },
+                "awgn_30_db": {
+                  "wrong_bits": 0,
+                  "lag_samples": 0,
+                  "sync_score": 0.998542132882129
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -44,13 +44,17 @@ def _simulate_attack(source, output, attack, rate, pcm):
         shifted[_SHIFT:] = pcm[:-_SHIFT]
         wavfile.write(output, rate, shifted)
     elif attack == "mp3_128_kbps":
-        encoded = output.with_suffix(".mp3")
-        ffmpeg = ["ffmpeg", "-nostdin", "-v", "error"]
-        subprocess.run(
-            [*ffmpeg, "-i", str(source), "-c:a", "libmp3lame", "-b:a", "128k", str(encoded)],
-            check=True,
-        )
-        subprocess.run([*ffmpeg, "-i", str(encoded), "-c:a", "pcm_s16le", str(output)], check=True)
+        mp3_roundtrip(source, output, 128)
+
+
+def mp3_roundtrip(source, output, kbps):
+    encoded = output.with_suffix(".mp3")
+    ffmpeg = ["ffmpeg", "-nostdin", "-v", "error"]
+    subprocess.run(
+        [*ffmpeg, "-i", str(source), "-c:a", "libmp3lame", "-b:a", f"{kbps}k", str(encoded)],
+        check=True,
+    )
+    subprocess.run([*ffmpeg, "-i", str(encoded), "-c:a", "pcm_s16le", str(output)], check=True)
 
 
 def _bit_errors(restored, bits):
