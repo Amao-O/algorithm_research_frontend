@@ -10,6 +10,7 @@ from .dtcwt_transform import (
     LOWPASS_SIZE,
     complex_lowpass,
     forward_frame,
+    forward_frame_lowpasses,
     inverse_frame,
 )
 from .frct import frct_matrix
@@ -19,6 +20,7 @@ from .quantization import _step, embed_bit, extract_bit
 
 SAMPLE_RATE = 44_100
 _PCM_SCALE = 32_768
+_EXTRACT_BATCH_SIZE = 128
 
 
 def _read_wav(path) -> np.ndarray:
@@ -112,11 +114,12 @@ def _embed_frames(frames, bits, matrix, delta, margin):
 
 
 def _extract_frames(frames, matrix, delta):
-    return np.fromiter(
-        (extract_bit(_frame_coefficients(frame, matrix), delta) for frame in frames),
-        dtype=np.uint8,
-        count=len(frames),
-    )
+    bits = np.empty(len(frames), dtype=np.uint8)
+    for start in range(0, len(frames), _EXTRACT_BATCH_SIZE):
+        lowpasses = forward_frame_lowpasses(frames[start : start + _EXTRACT_BATCH_SIZE])
+        for i, lowpass in enumerate(lowpasses, start):
+            bits[i] = extract_bit(matrix @ lowpass, delta)
+    return bits
 
 
 def embed_wav(

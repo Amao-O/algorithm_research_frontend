@@ -7,6 +7,7 @@ from src.dtcwt_transform import (
     LEVELS,
     complex_lowpass,
     forward_frame,
+    forward_frame_lowpasses,
     inverse_frame,
 )
 
@@ -42,6 +43,11 @@ class FrameTransformTests(unittest.TestCase):
                 reconstructed = inverse_frame(pyramid)
                 self.assertEqual(reconstructed.shape, frame.shape)
                 np.testing.assert_allclose(reconstructed, frame, rtol=0, atol=1e-12)
+
+    def test_batched_lowpass_is_identical_to_separate_transforms(self):
+        frames = np.random.default_rng(53).uniform(-1, 1, (129, FRAME_SIZE))
+        expected = np.stack([complex_lowpass(forward_frame(frame)) for frame in frames])
+        np.testing.assert_array_equal(forward_frame_lowpasses(frames), expected)
 
     def test_invalid_frames_are_rejected(self):
         for invalid in (

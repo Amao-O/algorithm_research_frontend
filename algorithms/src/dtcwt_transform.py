@@ -23,6 +23,13 @@ def forward_frame(frame) -> Pyramid:
     return _TRANSFORM.forward(padded, nlevels=LEVELS)
 
 
+def forward_frame_lowpasses(frames: np.ndarray) -> np.ndarray:
+    """Transform independent audio frames as columns and return one low-pass row per frame."""
+    padded = np.pad(frames.T, ((_PAD_WIDTH, _PAD_WIDTH), (0, 0)), mode="symmetric")
+    lowpass = _TRANSFORM.forward(padded, nlevels=LEVELS).lowpass
+    return (lowpass[::2] + 1j * lowpass[1::2]).T.copy()
+
+
 def complex_lowpass(pyramid: Pyramid) -> np.ndarray:
     """Pair the even and odd low-pass rows as real and imaginary parts."""
     lowpass = pyramid.lowpass[:, 0]

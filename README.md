@@ -1,90 +1,152 @@
-# 第 53 组 · DTCWT–FrCT 音频水印复现（A053）
+# 第53组：DTCWT–FrCT 音频水印复现（A053）
 
-本组根据 Yamni 等人在 *Scientific Reports*（2023）发表的论文实现了 WAV 水印嵌入、盲提取和 MPI 分帧处理，并接入老师提供的算法研究平台。方法 ID 为 `group_53_a053_audio_watermark`。成员姓名与分工待本组确认后补齐。[论文](https://doi.org/10.1038/s41598-023-45619-w) · [本组 Fork 与提交分支](https://github.com/Amao-O/algorithm_research_frontend/tree/group_53_submission)
+## 1. 小组与项目
 
-## 复现内容
+| 信息 | 本组填写 |
+| --- | --- |
+| 组号 | 第 53 组 |
+| 选题名称 | DTCWT–FrCT 音频水印复现（A053） |
+| 成员 | 【补填每位成员的姓名、GitHub 用户名和分工】 |
+| 方法 ID | `group_53_a053_audio_watermark` |
+| 本组仓库与提交分支 | [Amao-O/algorithm_research_frontend · group_53_submission](https://github.com/Amao-O/algorithm_research_frontend/tree/group_53_submission) |
 
-算法使用 modified Henon 掩码、五层 DTCWT、FrCT 和平方能量量化。基矩阵构造参考 2020 年 FrCT 论文，量化推导对照 2022 年音频水印论文。代码使用 `dtcwt 0.14.0` 提供的 1D 滤波器，并记录了滤波器组、FrCT 对称化与参数外推的选择。平台演示启用重建后校准，使用 0.20 个量化步长的余量。该校准属于本组为 PCM16 写盘和重新分析引入的工程修正。[算法实现与差异说明](algorithms/README.md) · [2020 年 FrCT 论文](https://doi.org/10.1016/j.sigpro.2020.107509) · [2022 年音频前置论文](https://doi.org/10.1016/j.eswa.2022.117325) · [dtcwt 项目及许可证](https://github.com/rjw57/dtcwt)
+本组复现了一种数字音频水印方法，可在 44.1 kHz 单声道 PCM16 WAV 中嵌入短文字，并在只提供带水印 WAV 和水印位数的情况下提取水印。项目提供本地网页演示、批量鲁棒性实验及 MPI 并行处理，用于验证水印恢复效果并比较不同进程数下的处理耗时。
 
-## 本机运行
+## 2. 论文与代码来源
 
-使用 Python 3.12、Node.js 24 和 pnpm 11.25.0。演示服务在 CPU 上处理音频。按操作系统选择命令，从仓库根目录开始。
+- 复现论文为 Yamni 等人于 2023 年在 *Scientific Reports* 发表的 [An efficient watermarking algorithm for digital audio data in security applications](https://doi.org/10.1038/s41598-023-45619-w)。
+- 本组根据论文独立实现算法。FrCT 基矩阵构造参照 [2020 年 FrCT 论文](https://doi.org/10.1016/j.sigpro.2020.107509)，量化推导对照 [2022 年音频水印论文](https://doi.org/10.1016/j.eswa.2022.117325)。
+- 代码使用 [`dtcwt` 0.14.0](https://pypi.org/project/dtcwt/0.14.0/) 提供的一维滤波器，第三方许可见 [`dtcwt` 项目仓库](https://github.com/rjw57/dtcwt)。前端基于[课程平台仓库](https://github.com/lym-lab/algorithm_research_frontend)接入。
+- 本组源码位于[本提交分支的 `algorithms/` 目录](algorithms/)。平台样例素材来源与许可见第 7 节。
 
-### Windows（命令提示符 CMD）
+## 3. 本组实现内容
 
-先用 `py -3.12 --version` 检查 Python 3.12。如果系统只提供 `python` 命令，且 `python --version` 显示 3.12，可以在创建虚拟环境那一行用 `python` 代替 `py -3.12`。从仓库根目录启动后端：
+本组实现了 modified Henon 掩码、五层 DTCWT、FrCT、平方能量量化，以及 WAV 水印嵌入和盲提取。平台演示启用了重建后校准，余量为 0.20 个量化步长。这是本组为改善 PCM16 写盘后水印恢复引入的工程修正。滤波器组、FrCT 对称化及参数外推的选择见[算法实现说明](algorithms/README.md)。
+
+| 功能 | 完成状态 | 实现位置与验证方式 |
+| --- | --- | --- |
+| WAV 水印嵌入与盲提取 | 已完成 | [水印实现](algorithms/src/watermark.py)；使用对应的输入和输出 WAV 验证无攻击恢复 |
+| 平台接口与网页接入 | 已完成 | [接口实现](algorithms/api.py)与[方法配置](public/methods/group_53_a053_audio_watermark.json)；验证嵌入、WAV 下载、盲提取及报告下载 |
+| MPI 分帧处理 | 已完成 | [MPI 入口](algorithms/src/mpi_watermark.py)；在华为云 ECS 上完成 1、2、4 进程重复计时 |
+| 论文鲁棒性结果复现 | 部分完成 | [批量实验入口](algorithms/run_experiments.py)与[多曲目结果](algorithms/results/five_music_results.csv)；已测试加噪、MP3 重编码和采样移位，部分结果仍与论文有差距 |
+
+## 4. 输入、输出与参数
+
+| 输入字段 | 素材类型与格式 | 必填 | 限制与说明 |
+| --- | --- | --- | --- |
+| `audio` | 44.1 kHz 单声道 PCM16 WAV | 是 | 单文件最多 6 MiB。每 486 个采样点承载一位，容量随素材长度变化。嵌入时上传原始 WAV，提取时上传带水印 WAV。 |
+
+| 参数字段 | 类型 | 默认值与范围 | 作用 |
+| --- | --- | --- | --- |
+| `mode` | 下拉选项 | 默认 `embed`，可选 `embed`、`extract` | 选择嵌入或盲提取。 |
+| `watermark` | 字符串 | 默认 `A053`，1–16 个字符 | 仅嵌入时使用。按 UTF-8 转成比特，实际位数见嵌入报告，并受素材容量限制。 |
+| `bit_count` | 整数 | 默认 `32`，范围 1–5,444 | 仅提取时使用。填写嵌入报告中的实际位数，并受素材容量限制。 |
+
+| 输出 | 文件类型 | 含义 |
+| --- | --- | --- |
+| `watermarked.wav` | WAV | 嵌入操作生成的带水印音频，采样率、声道和时长与输入一致。 |
+| `report.json` | JSON | 嵌入报告记录实际位数；提取报告记录位数、恢复比特和可解码的 UTF-8 文字。 |
+
+## 5. 环境与安装
+
+- 网页演示使用 Python 3.12、Node.js 24、pnpm 11.25.0，在 CPU 上运行。华为云 MPI 实测环境为 Ubuntu 24.04.4 LTS、4 vCPU、Python 3.12.3 和 mpi4py 4.1.1。
+- 核心依赖为 NumPy 1.26.4、SciPy 1.15.3、dtcwt 0.14.0。依赖文件见[算法依赖](algorithms/requirements.txt)、[HTTP 服务依赖](algorithms/requirements-api.txt)和 [MPI 依赖](algorithms/requirements-mpi.txt)。
+- 无需下载模型权重。MPI 实验需要 Open MPI，MP3 鲁棒性实验需要带 `libmp3lame` 的 FFmpeg。
+
+以下命令从仓库根目录执行。
+
+**Windows（命令提示符 CMD）**
 
 ```cmd
 cd algorithms
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-api.txt
-set "OPENBLAS_NUM_THREADS=1"
-.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
-```
-
-保留后端窗口，另开一个 CMD，在仓库根目录启动前端。如果 `pnpm` 已安装，可跳过第一行。
-
-```cmd
+cd ..
 npm.cmd install -g pnpm@11.25.0
 pnpm.cmd install --frozen-lockfile --ignore-scripts
-npm.cmd run dev -- --port 5173 --strictPort
 ```
 
-### Linux（包括华为云 ECS）
+若系统只提供 `python` 命令，且 `python --version` 显示 3.12，可用 `python` 创建虚拟环境。已安装指定版本的 pnpm 时，可跳过全局安装命令。
 
-从仓库根目录启动后端：
+**Linux（包括华为云 ECS）**
 
 ```bash
 cd algorithms
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt -r requirements-api.txt
-OPENBLAS_NUM_THREADS=1 .venv/bin/python -m uvicorn api:app --host 127.0.0.1 --port 8000
-```
-
-保留后端窗口，另开终端，在仓库根目录启动前端：
-
-```bash
+cd ..
+npm install -g pnpm@11.25.0
 pnpm install --frozen-lockfile --ignore-scripts
-npm run dev -- --port 5173 --strictPort
 ```
 
-### 浏览器验证
+## 6. 启动与运行
 
-打开 `http://127.0.0.1:5173/#/methods/group_53_a053_audio_watermark`。选择「用样例试一试」，使用默认的 `A053` 文字开始处理。下载生成的 WAV 后，切换到「盲提取水印」并上传该 WAV，位数填 `32`。下载 JSON 报告可查看恢复的文字和比特。
+1. **启动算法服务。** 从仓库根目录执行对应命令。
 
-当前方法配置指向同一台机器上的 HTTP 服务。公开部署时，将配置里的 `adapter.endpoint` 改为可访问的 HTTPS 接口，并通过后端的 `A053_ALLOWED_ORIGINS` 设置实际前端来源。该变量接受逗号分隔的来源，默认允许本机 5173 和 4173 端口。[方法配置](public/methods/group_53_a053_audio_watermark.json) · [平台接口规范](docs/算法接入规范.md)
+   Windows CMD
 
-## 输入与结果
+   ```cmd
+   cd algorithms
+   set "OPENBLAS_NUM_THREADS=1"
+   .venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
+   ```
 
-| 字段或结果 | 说明 |
-| --- | --- |
-| `audio` | 44.1 kHz 单声道 PCM16 WAV，最多 6 MiB。每 486 个采样点承载一位。 |
-| `mode` | `embed` 嵌入短文字，`extract` 从带水印 WAV 提取比特。 |
-| `watermark` | 嵌入时使用，默认 `A053`。文字最多 16 字符，按 UTF-8 转为比特。 |
-| `bit_count` | 提取时使用，默认 32。填写嵌入报告中的实际位数，范围 1–5,444，并受素材容量限制。 |
-| `watermarked.wav` | 嵌入操作生成的 WAV，采样率、声道和时长与输入一致。 |
-| `report.json` | 嵌入报告记录位数。提取报告记录位数、比特和可从整字节 UTF-8 解码的文字。 |
+   Linux
 
-服务使用公开的演示密钥参数。结果存于临时目录，下载有效期为一小时，到期目录会在后续请求时清理，服务退出时也会清理。服务同时处理一个任务。浏览器取消等待后，已开始的后端计算仍可能完成。
+   ```bash
+   cd algorithms
+   OPENBLAS_NUM_THREADS=1 .venv/bin/python -m uvicorn api:app --host 127.0.0.1 --port 8000
+   ```
 
-## 样例与实验结果
+   [方法配置](public/methods/group_53_a053_audio_watermark.json)中的 `adapter.endpoint` 默认为 `http://127.0.0.1:8000/process`。公开部署时需填写可访问的 HTTPS 接口，并通过 `A053_ALLOWED_ORIGINS` 设置实际前端来源。多个来源用逗号分隔，默认允许本机的 5173 和 4173 端口。
 
-- **平台样例**使用 Ignacio Tapia Carmagnani 的 *Anticipating Gold* 录音 0–8 秒。源文件为 MP3，裁剪后转成 44.1 kHz 单声道 PCM16，并对输出嵌入了 32 位 `A053`。实测 32 位全部正确恢复。前 32 个承载帧的 SNR 为 18.88 dB，其余样本逐点一致。[原始 WAV](public/samples/group_53_a053_audio_watermark/input.wav) · [带水印 WAV](public/samples/group_53_a053_audio_watermark/output.wav) · [录音来源](https://freemusicarchive.org/music/ignacio-tapia-carmagnani/summer-is-on-its-way/anticipating-gold/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **五首音乐替代样本**每首嵌入 5,444 位，0.20 余量校准的无攻击 BER 均为 0%，SNR 范围为 33.41–50.41 dB。128 kbps MP3 重编码和右移 5 点的平均 BER 分别为 47.42% 和 40.10%，论文的鲁棒性结果仍待复现。[逐曲目明细 CSV](algorithms/results/five_music_results.csv) · [实验方法与摘要](algorithms/README.md#多曲目对照)
-- **华为云 MPI 实测**在 Ubuntu 24.04.4 LTS、4 vCPU 的同一台 ECS 上完成。使用同一段 60 秒爵士样本，1、2、4 进程各测 3 次。9 次均恢复全部 5,444 位，输出 WAV 的 SHA-256 一致。以 1 进程的中位耗时为基线，4 进程嵌入从 54.38 秒降到 14.15 秒（3.84×），提取从 14.27 秒降到 3.79 秒（3.77×）。目前华为云计时覆盖 1、2、4 进程。[9 次原始计时 JSON](algorithms/results/a053-huawei-mpi-summary.json) · [完整计时、ETIR 与复现条件](algorithms/README.md#华为云-ecs-重复计时)
+2. **启动前端。** 保留后端窗口，另开终端，从仓库根目录运行 `npm run dev -- --port 5173 --strictPort`。Windows CMD 可运行 `npm.cmd run dev -- --port 5173 --strictPort`。打开 `http://127.0.0.1:5173/#/methods/group_53_a053_audio_watermark` 进入本组方法页面。
 
-## 验证
+3. **完成第一次处理。** 选择「用样例试一试」，保持「嵌入水印」和默认文字 `A053`，点击「开始处理」。下载生成的 WAV 后，切换到「盲提取水印」，上传该 WAV，并将位数设为 `32`。下载 JSON 报告，预期可看到恢复的文字 `A053` 和 32 位水印。
 
-已在本地 Vite 和 Python 服务上验证样例加载、嵌入、音频下载、盲提取和报告下载。在华为云 ECS 上，也已通过本机 HTTP 接口完成样例上传、嵌入、下载 WAV 和盲提取，恢复全部 32 位并得到文本 `A053`。当前接口供同一台机器访问，也可通过 SSH 端口转发进行验证。
+4. **保存与清理结果。** WAV 和 JSON 均可在结果区域下载。服务端把结果保存到临时目录，下载有效期为一小时。到期目录会在后续处理请求中清理，服务退出时会清理临时结果。
+
+离线 WAV 验证、批量实验及 MPI 启动命令见[算法运行与实验说明](algorithms/README.md)。
+
+## 7. 样例与实际结果
+
+| 样例 | 输入链接 | 输出链接 | 参数 | 观察重点 |
+| --- | --- | --- | --- | --- |
+| 爵士片段嵌入 `A053` | [原始 WAV](public/samples/group_53_a053_audio_watermark/input.wav) | [带水印 WAV](public/samples/group_53_a053_audio_watermark/output.wav) | 嵌入 `A053`，盲提取 `32` 位，校准余量 `0.20` | 实测 32 位全部恢复。前 32 个承载帧的 SNR 为 18.88 dB，其余样本逐点一致。 |
+
+平台样例取自 Ignacio Tapia Carmagnani 的 [*Anticipating Gold*](https://freemusicarchive.org/music/ignacio-tapia-carmagnani/summer-is-on-its-way/anticipating-gold/) 录音 0–8 秒，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。原始 MP3 经裁剪并转换为 44.1 kHz 单声道 PCM16，输出 WAV 在此基础上嵌入了水印。
+
+- **五首音乐替代样本。** 每首嵌入 5,444 位，使用 0.20 校准余量时，无攻击 BER 均为 0%，SNR 为 33.41–50.41 dB。128 kbps MP3 重编码和右移 5 个采样点的平均 BER 分别为 47.42% 和 40.10%。[逐曲目 CSV](algorithms/results/five_music_results.csv) · [实验设置](algorithms/README.md#多曲目对照)
+- **帧对齐对照。** 五首曲目在校准余量 0.20 时，已知偏移回移后平均 BER 从 40.10% 降到 0%；MP3 的估计偏移为 0，BER 仍为 47.42%。回移用于诊断帧边界对盲提取的影响。[复现实验与结果](algorithms/README.md#帧对齐与量化步长对照)
+- **华为云 MPI 实测。** 同一段 60 秒爵士样本使用 1、2、4 进程各测三次，9 次均恢复全部 5,444 位，输出 WAV 的 SHA-256 一致。4 进程的嵌入中位耗时由 54.38 秒降至 14.15 秒（3.84×），提取由 14.27 秒降至 3.79 秒（3.77×）。[原始计时 JSON](algorithms/results/a053-huawei-mpi-summary.json) · [复现条件与计时口径](algorithms/README.md#华为云-ecs-重复计时)
+
+## 8. 验证与已知限制
+
+- **批量提取。** 在一段 60 秒爵士样本上，逐帧和批处理恢复的 5,444 位完全一致。单线程提取核心的 CPU 时间中位数由 16.03 秒降到 0.287 秒。既有华为云 MPI 计时使用早期实现。
+- **前端检查。** `npm test` 的 6 项测试全部通过，`npm run build` 通过，本组方法 JSON 通过平台配置校验。
+- **实际处理。** 已在本地 Vite 与 Python 服务验证样例加载、嵌入、WAV 下载、盲提取和报告下载。华为云 ECS 上的本机 HTTP 闭环也恢复了全部 32 位及文字 `A053`。
+- **接口可用性。** 当前配置指向运行机器的 `127.0.0.1:8000`。评审可按第 5、6 节在本机启动，也可通过 SSH 端口转发访问已启动的服务。
+- **已知限制。** 当前仅支持指定格式的 WAV。MP3 重编码和采样移位后的误码较高，论文相关鲁棒性结果仍待复现。华为云 8、16 进程计时仍待验证。
+- **资源与取消。** 服务同一时间处理一个任务。浏览器取消等待后，已经开始的后端计算仍可能完成。结果保留与清理方式见第 6 节。
+
+自查前端和 Python 测试时，可从仓库根目录执行：
 
 ```bash
-# 仓库根目录
 npm test
 npm run build
-
-# Python 虚拟环境在算法目录下建立后运行
 cd algorithms
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-[算法与接口代码](algorithms/) · [批量实验入口](algorithms/run_experiments.py) · [MPI 入口](algorithms/src/mpi_watermark.py) · [老师提供的平台仓库](https://github.com/lym-lab/algorithm_research_frontend)
+Windows CMD 下的 Python 测试命令为 `.venv\Scripts\python.exe -m unittest discover -s tests -v`。
+
+## 9. 附加文档
+
+- [算法实现、运行命令与实验记录](algorithms/README.md)
+- [本组算法代码与依赖文件](algorithms/)
+- [批量实验入口](algorithms/run_experiments.py)
+- [MPI 实验入口](algorithms/src/mpi_watermark.py)
+- [五首音乐实验明细](algorithms/results/five_music_results.csv)
+- [华为云 MPI 重复计时记录](algorithms/results/a053-huawei-mpi-summary.json)
+- [新增复现实验原始记录](algorithms/results/a053-reproduction-diagnostics.json)
+- [本组方法配置](public/methods/group_53_a053_audio_watermark.json)
