@@ -98,9 +98,17 @@ pnpm install --frozen-lockfile --ignore-scripts
    OPENBLAS_NUM_THREADS=1 .venv/bin/python -m uvicorn api:app --host 127.0.0.1 --port 8000
    ```
 
+   Windows PowerShell
+
+   ```powershell
+   cd algorithms
+   $env:OPENBLAS_NUM_THREADS = '1'
+   .\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
+   ```
+
    [方法配置](public/methods/group_53_a053_audio_watermark.json)中的 `adapter.endpoint` 默认为 `http://127.0.0.1:8000/process`。公开部署时需填写可访问的 HTTPS 接口，并通过 `A053_ALLOWED_ORIGINS` 设置实际前端来源。多个来源用逗号分隔，默认允许本机的 5173 和 4173 端口。
 
-2. **启动前端。** 保留后端窗口，另开终端，从仓库根目录运行 `npm run dev -- --port 5173 --strictPort`。Windows CMD 可运行 `npm.cmd run dev -- --port 5173 --strictPort`。打开 `http://127.0.0.1:5173/#/methods/group_53_a053_audio_watermark` 进入本组方法页面。
+2. **启动前端。** 保留后端窗口，另开终端，从仓库根目录运行 `npm run dev -- --port 5173 --strictPort`。Windows 可运行 `npm.cmd run dev -- --port 5173 --strictPort`。也可直接运行 `npm.cmd run dev`，端口 5173 空闲时 Vite 会使用该端口。打开 `http://127.0.0.1:5173/#/methods/group_53_a053_audio_watermark` 进入本组方法页面。
 
 3. **完成第一次处理。** 选择「用样例试一试」，保持「嵌入水印」和默认文字 `A053`，点击「开始处理」。下载生成的 WAV 后，切换到「盲提取水印」，上传该 WAV，并将位数设为 `32`。下载 JSON 报告，预期可看到恢复的文字 `A053` 和 32 位水印。
 
@@ -118,11 +126,13 @@ pnpm install --frozen-lockfile --ignore-scripts
 
 - **五首音乐替代样本。** 每首嵌入 5,444 位，使用 0.20 校准余量时，无攻击 BER 均为 0%，SNR 为 33.41–50.41 dB。128 kbps MP3 重编码和右移 5 个采样点的平均 BER 分别为 47.42% 和 40.10%。[逐曲目 CSV](algorithms/results/five_music_results.csv) · [实验设置](algorithms/README.md#多曲目对照)
 - **帧对齐对照。** 五首曲目在校准余量 0.20 时，已知偏移回移后平均 BER 从 40.10% 降到 0%；MP3 的估计偏移为 0，BER 仍为 47.42%。回移用于诊断帧边界对盲提取的影响。[复现实验与结果](algorithms/README.md#帧对齐与量化步长对照)
+- **FrCT 与量化步长对照。** 在平台样例上，FrCT 阶数取 0 和 0.2 时，三种校准模式的输出 WAV 分别一致。五首曲目的短片段中，增大量化步长降低了白噪声和移位后的误码，也降低了 SNR，MP3 平均 BER 未改善。平台保留默认步长 0.20。[逐组原始结果](algorithms/results/a053-reproduction-diagnostics.json)
 - **华为云 MPI 实测。** 同一段 60 秒爵士样本使用 1、2、4 进程各测三次，9 次均恢复全部 5,444 位，输出 WAV 的 SHA-256 一致。4 进程的嵌入中位耗时由 54.38 秒降至 14.15 秒（3.84×），提取由 14.27 秒降至 3.79 秒（3.77×）。[原始计时 JSON](algorithms/results/a053-huawei-mpi-summary.json) · [复现条件与计时口径](algorithms/README.md#华为云-ecs-重复计时)
 
 ## 8. 验证与已知限制
 
 - **批量提取。** 在一段 60 秒爵士样本上，逐帧和批处理恢复的 5,444 位完全一致。单线程提取核心的 CPU 时间中位数由 16.03 秒降到 0.287 秒。既有华为云 MPI 计时使用早期实现。
+- **Python 与 MPI 验证。** 21 项 Python 测试通过。平台样例使用 1、2 个 MPI 进程各运行一次，均恢复了 725/725 位，两个输出 WAV 的 SHA-256 一致。
 - **前端检查。** `npm test` 的 6 项测试全部通过，`npm run build` 通过，本组方法 JSON 通过平台配置校验。
 - **实际处理。** 已在本地 Vite 与 Python 服务验证样例加载、嵌入、WAV 下载、盲提取和报告下载。华为云 ECS 上的本机 HTTP 闭环也恢复了全部 32 位及文字 `A053`。
 - **接口可用性。** 当前配置指向运行机器的 `127.0.0.1:8000`。评审可按第 5、6 节在本机启动，也可通过 SSH 端口转发访问已启动的服务。
