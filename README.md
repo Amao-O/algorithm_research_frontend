@@ -7,7 +7,7 @@
 | 组号 | 第 53 组 |
 | 选题名称 | DTCWT–FrCT 音频水印复现（A053） |
 | 成员 | 【补填每位成员的姓名、GitHub 用户名和分工】 |
-| 方法 ID | `group_53_a053_audio_watermark` |
+| 方法 ID | 原复现版 `group_53_a053_audio_watermark`；实验鲁棒版 `group_53_a053_robust_watermark` |
 | 本组仓库与提交分支 | [Amao-O/algorithm_research_frontend · group_53_submission](https://github.com/Amao-O/algorithm_research_frontend/tree/group_53_submission) |
 
 本组复现了一种数字音频水印方法，可在 44.1 kHz 单声道 PCM16 WAV 中嵌入短文字，并在只提供带水印 WAV 和水印位数的情况下提取水印。项目提供本地网页演示、批量鲁棒性实验及 MPI 并行处理，用于验证水印恢复效果并比较不同进程数下的处理耗时。
@@ -29,9 +29,11 @@
 | 平台接口与网页接入 | 已完成 | [接口实现](algorithms/api.py)与[方法配置](public/methods/group_53_a053_audio_watermark.json)；验证嵌入、WAV 下载、盲提取及报告下载 |
 | MPI 分帧处理 | 已完成 | [MPI 入口](algorithms/src/mpi_watermark.py)；在华为云 ECS 上完成 1、2、4 进程重复计时 |
 | 论文鲁棒性结果复现 | 部分完成 | [批量实验入口](algorithms/run_experiments.py)与[多曲目结果](algorithms/results/five_music_results.csv)；已测试加噪、MP3 重编码和采样移位，部分结果仍与论文有差距 |
-| 实验性鲁棒水印 | 已完成命令行原型 | [DCT 能量比水印](algorithms/src/robust_watermark.py)，带同步字和重复校验；验证 MP3 重编码、样本移位和白噪声 |
+| 实验性鲁棒水印 | 已完成命令行与网页接入 | [DCT 能量比实现](algorithms/src/robust_watermark.py)与[鲁棒版方法配置](public/methods/group_53_a053_robust_watermark.json)；已验证 MP3 重编码、样本移位和白噪声 |
 
 ## 4. 输入、输出与参数
+
+以下三张表对应原复现版。
 
 | 输入字段 | 素材类型与格式 | 必填 | 限制与说明 |
 | --- | --- | --- | --- |
@@ -47,6 +49,8 @@
 | --- | --- | --- |
 | `watermarked.wav` | WAV | 嵌入操作生成的带水印音频，采样率、声道和时长与输入一致。 |
 | `report.json` | JSON | 嵌入报告记录实际位数；提取报告记录位数、恢复比特和可解码的 UTF-8 文字。 |
+
+实验鲁棒版也接受最多 6 MiB 的 44.1 kHz 单声道 PCM16 WAV。可嵌入 1–16 个 UTF-8 字节，4 字节至少需要约 7.80 秒。提取按嵌入报告填写字节数和量化步长，默认分别为 4 字节和 1.0 dB。可选步长为 1.5、2.0 dB，同步搜索范围为 0–512 个采样点，默认 ±64。嵌入返回 WAV 和报告，提取报告包含文字、十六进制载荷、估计偏移和同步得分。 [鲁棒版 HTTP 协议](algorithms/README.md#平台接入)
 
 ## 5. 环境与安装
 
@@ -107,11 +111,11 @@ pnpm install --frozen-lockfile --ignore-scripts
    .\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
    ```
 
-   [方法配置](public/methods/group_53_a053_audio_watermark.json)中的 `adapter.endpoint` 默认为 `http://127.0.0.1:8000/process`。公开部署时需填写可访问的 HTTPS 接口，并通过 `A053_ALLOWED_ORIGINS` 设置实际前端来源。多个来源用逗号分隔，默认允许本机的 5173 和 4173 端口。
+   [原复现版](public/methods/group_53_a053_audio_watermark.json)与[实验鲁棒版](public/methods/group_53_a053_robust_watermark.json)的 `adapter.endpoint` 默认为 `http://127.0.0.1:8000/process`。公开部署时需填写可访问的 HTTPS 接口，并通过 `A053_ALLOWED_ORIGINS` 设置实际前端来源。多个来源用逗号分隔，默认允许本机的 5173 和 4173 端口。
 
 2. **启动前端。** 保留后端窗口，另开终端，从仓库根目录运行 `npm run dev -- --port 5173 --strictPort`。Windows 可运行 `npm.cmd run dev -- --port 5173 --strictPort`。也可直接运行 `npm.cmd run dev`，端口 5173 空闲时 Vite 会使用该端口。打开 `http://127.0.0.1:5173/#/methods/group_53_a053_audio_watermark` 进入本组方法页面。
 
-3. **完成第一次处理。** 选择「用样例试一试」，保持「嵌入水印」和默认文字 `A053`，点击「开始处理」。下载生成的 WAV 后，切换到「盲提取水印」，上传该 WAV，并将位数设为 `32`。下载 JSON 报告，预期可看到恢复的文字 `A053` 和 32 位水印。
+3. **完成第一次处理。** 选择「用样例试一试」，保持「嵌入水印」和默认文字 `A053`，点击「开始处理」。下载生成的 WAV 后，切换到「盲提取水印」，上传该 WAV，并将位数设为 `32`。下载 JSON 报告可看到恢复文字和 32 位水印。实验鲁棒版使用同一个服务，打开 `http://127.0.0.1:5173/#/methods/group_53_a053_robust_watermark`。使用样例嵌入 `A053` 后，上传输出 WAV，选择「盲提取水印」，使用 `4` 字节和 `1.0 dB`。如果 WAV 曾转成 MP3，先将其解码为 44.1 kHz 单声道 PCM16 WAV。
 
 4. **保存与清理结果。** WAV 和 JSON 均可在结果区域下载。服务端把结果保存到临时目录，下载有效期为一小时。到期目录会在后续处理请求中清理，服务退出时会清理临时结果。
 
@@ -122,6 +126,7 @@ pnpm install --frozen-lockfile --ignore-scripts
 | 样例 | 输入链接 | 输出链接 | 参数 | 观察重点 |
 | --- | --- | --- | --- | --- |
 | 爵士片段嵌入 `A053` | [原始 WAV](public/samples/group_53_a053_audio_watermark/input.wav) | [带水印 WAV](public/samples/group_53_a053_audio_watermark/output.wav) | 嵌入 `A053`，盲提取 `32` 位，校准余量 `0.20` | 实测 32 位全部恢复。前 32 个承载帧的 SNR 为 18.88 dB，其余样本逐点一致。 |
+| 鲁棒版嵌入 `A053` | [原始 WAV](public/samples/group_53_a053_robust_watermark/input.wav) | [带水印 WAV](public/samples/group_53_a053_robust_watermark/output.wav) | 4 字节、1.0 dB | 下载带水印 WAV 后执行盲提取，报告显示 `A053`。 |
 
 平台样例取自 Ignacio Tapia Carmagnani 的 [*Anticipating Gold*](https://freemusicarchive.org/music/ignacio-tapia-carmagnani/summer-is-on-its-way/anticipating-gold/) 录音 0–8 秒，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。原始 MP3 经裁剪并转换为 44.1 kHz 单声道 PCM16，输出 WAV 在此基础上嵌入了水印。
 
@@ -137,6 +142,7 @@ pnpm install --frozen-lockfile --ignore-scripts
 - **Python 与 MPI 验证。** 24 项 Python 测试通过。平台样例使用 1、2 个 MPI 进程各运行一次，均恢复了 725/725 位，两个输出 WAV 的 SHA-256 一致。
 - **前端检查。** `npm test` 的 6 项测试全部通过，`npm run build` 通过，本组方法 JSON 通过平台配置校验。
 - **实际处理。** 已在本地 Vite 与 Python 服务验证样例加载、嵌入、WAV 下载、盲提取和报告下载。华为云 ECS 上的本机 HTTP 闭环也恢复了全部 32 位及文字 `A053`。
+- **鲁棒版 HTTP 验证。** 已通过 `POST /process` 完成嵌入、文件下载和盲提取。样例经过 64 kbps MP3 往返和右移 150 点后，使用 1.5 dB 步长及 ±256 点搜索，接口仍恢复了 `A053`。
 - **接口可用性。** 当前配置指向运行机器的 `127.0.0.1:8000`。评审可按第 5、6 节在本机启动，也可通过 SSH 端口转发访问已启动的服务。
 - **已知限制。** 当前仅支持指定格式的 WAV。MP3 重编码和采样移位后的误码较高，论文相关鲁棒性结果仍待复现。华为云 8、16 进程计时仍待验证。
 - **资源与取消。** 服务同一时间处理一个任务。浏览器取消等待后，已经开始的后端计算仍可能完成。结果保留与清理方式见第 6 节。
@@ -163,4 +169,6 @@ Windows CMD 下的 Python 测试命令为 `.venv\Scripts\python.exe -m unittest 
 - [新增复现实验原始记录](algorithms/results/a053-reproduction-diagnostics.json)
 - [实验性鲁棒水印及复跑命令](algorithms/README.md#实验性鲁棒水印)
 - [鲁棒方案逐片段对照](algorithms/results/a053-robustness-comparison.json)
-- [本组方法配置](public/methods/group_53_a053_audio_watermark.json)
+- [原复现版方法配置](public/methods/group_53_a053_audio_watermark.json)
+- [实验鲁棒版方法配置](public/methods/group_53_a053_robust_watermark.json)
+- [鲁棒性对照脚本](algorithms/run_robustness_comparison.py)

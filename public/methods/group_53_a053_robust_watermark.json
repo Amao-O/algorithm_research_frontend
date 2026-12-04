@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "id": "group_53_a053_robust_watermark",
+  "title": "鲁棒 DCT 音频水印（A053 实验版）",
+  "english": "Experimental Robust DCT Audio Watermarking",
+  "category": "内容水印",
+  "summary": "以频带能量比、同步字和重复校验改善 MP3 重编码及采样移位后的水印恢复。",
+  "description": "第 53 组为改善复现结果实现的独立实验方案。五首音乐的 20 个片段在 128 kbps MP3 往返后均恢复 32 位。实验版使用独立的水印格式，4 字节载荷需要至少约 7.80 秒有效音频。请上传 44.1 kHz 单声道 PCM16 WAV；经过 MP3 重编码的音频需先解码成此格式。强压缩、超出搜索范围的偏移或频带能量太低时可能无法提取。结果可下载一小时，也会随服务重启清除。",
+  "team": "第 53 组",
+  "version": "1.0.0",
+  "runtime": "本地 Python 算法服务 · CPU",
+  "inputs": [
+    { "name": "audio", "label": "44.1 kHz 单声道 PCM16 WAV", "kind": "audio", "accept": ["audio/wav", "audio/x-wav", "audio/wave", "audio/vnd.wave"], "required": true, "max_mb": 6 }
+  ],
+  "parameters": [
+    {
+      "name": "mode", "label": "处理方式", "type": "select", "required": true, "default": "embed",
+      "options": [{ "value": "embed", "label": "嵌入水印" }, { "value": "extract", "label": "盲提取水印" }]
+    },
+    { "name": "watermark", "label": "水印文字（仅嵌入）", "type": "text", "default": "A053", "max_length": 16, "help": "UTF-8 编码最多 16 字节，A053 占 4 字节。音频时长需满足该载荷的容量要求。" },
+    { "name": "payload_bytes", "label": "水印字节数（仅提取）", "type": "integer", "default": 4, "min": 1, "max": 16, "help": "填写嵌入报告中的实际 UTF-8 字节数。" },
+    {
+      "name": "step_db", "label": "量化步长", "type": "select", "default": "1.0",
+      "options": [{ "value": "1.0", "label": "1.0 dB" }, { "value": "1.5", "label": "1.5 dB" }, { "value": "2.0", "label": "2.0 dB" }],
+      "help": "提取时使用与嵌入相同的步长。增大步长可能改善强压缩后的恢复，也可能降低音质。"
+    },
+    { "name": "max_shift", "label": "同步搜索范围（仅提取）", "type": "integer", "default": 64, "min": 0, "max": 512, "help": "向前和向后分别搜索的采样点数。较大的范围会增加计算量。" }
+  ],
+  "examples": [
+    {
+      "title": "爵士片段嵌入 A053",
+      "description": "Anticipating Gold 片段。试听原始和嵌入后的 WAV，或上传输出并按 4 字节、1.0 dB 执行盲提取。",
+      "input": { "src": "samples/group_53_a053_robust_watermark/input.wav", "kind": "audio", "label": "原始爵士片段" },
+      "output": { "src": "samples/group_53_a053_robust_watermark/output.wav", "kind": "audio", "label": "嵌入鲁棒水印后的 WAV" },
+      "parameters": { "mode": "embed", "watermark": "A053", "payload_bytes": 4, "step_db": "1.0", "max_shift": 64 }
+    }
+  ],
+  "adapter": { "type": "http", "endpoint": "http://127.0.0.1:8000/process" }
+}

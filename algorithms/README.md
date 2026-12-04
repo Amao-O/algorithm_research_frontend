@@ -2,7 +2,7 @@
 
 复现目标是实现论文 *An efficient watermarking algorithm for digital audio data in security applications*（Scientific Reports，2023）中的水印嵌入、盲提取和 MPI 并行处理。论文 DOI 为 [10.1038/s41598-023-45619-w](https://doi.org/10.1038/s41598-023-45619-w)。
 
-方法 ID 为 `group_53_a053_audio_watermark`。
+原复现版 ID 为 `group_53_a053_audio_watermark`，实验鲁棒版 ID 为 `group_53_a053_robust_watermark`。
 
 ## 代码目录
 
@@ -13,7 +13,9 @@
 | `requirements.txt` | 单核算法的 Python 依赖 |
 | `run_experiments.py` | 批量运行 SNR、BER 与三项鲁棒性对照 |
 | `src/mpi_watermark.py` | MPI 分帧嵌入、盲提取与计时 |
-| `api.py` | 接收平台请求，返回生成的 WAV 与 JSON 报告 |
+| `api.py` | 用同一个 HTTP 接口处理两种方法，返回 WAV 与 JSON 报告 |
+| `src/robust_watermark.py` | 实验鲁棒版的 DCT 能量比、同步与盲提取 |
+| `run_robustness_comparison.py` | 对两种方法施加相同的压缩、移位和噪声 |
 
 ## 单核模块验证
 
@@ -173,7 +175,7 @@ DTCWT 提取按最多 128 帧一批计算低频系数，各帧仍独立量化判
 
 ### 实验性鲁棒水印
 
-该方案使用独立的命令行入口。原论文复现、网页接口和既有 A053 水印文件继续使用原来的 DTCWT–FrCT 格式。
+该方案可通过命令行或平台的独立方法页面运行。两种方法的水印格式各自独立，请用与嵌入时相同的方法提取。
 
 实验方案以 2,048 采样点为一帧，在约 260–1,590 Hz 内交错选取两组 DCT 系数。它对两组频谱能量之比做分贝量化，同时保持两组合计的能量。相对能量对统一的音量缩放不敏感。帧同步通过 47 位固定同步字在音频开头附近估计，消息和 8 位校验值写入三遍，提取时合并三次判决。解码需要水印长度和与嵌入一致的步长，能直接从待检测 WAV 提取。
 
@@ -260,4 +262,20 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 mpirun -np 4 \
 
 ## 平台接入
 
-方法已加入本组 Fork 的目录索引。算法服务接收 `POST /process`，配置指向 `http://127.0.0.1:8000/process`。启动命令、素材限制、结果保留时间和样例出处见[根目录 README](../README.md#6-启动与运行)。请求和结果格式见[算法接入规范](../docs/算法接入规范.md)。
+两个方法均已加入本组 Fork 的目录索引，使用同一个 FastAPI 服务。按[根目录 README](../README.md#6-启动与运行)启动后，在浏览器打开相应的前端方法。
+
+| 方法 | 本机前端路径 | 方法配置 |
+| --- | --- | --- |
+| 原复现版 | `/#/methods/group_53_a053_audio_watermark` | [原复现版 JSON](../public/methods/group_53_a053_audio_watermark.json) |
+| 实验鲁棒版 | `/#/methods/group_53_a053_robust_watermark` | [鲁棒版 JSON](../public/methods/group_53_a053_robust_watermark.json) |
+
+接口地址为 `http://127.0.0.1:8000/process`。请求使用 `POST multipart/form-data`，包含 `audio` 文件、`method_id` 和 JSON 字符串 `parameters`。可在 `http://127.0.0.1:8000/docs` 查看接口。
+
+| 方法 | 嵌入参数示例 | 提取参数示例 |
+| --- | --- | --- |
+| 原复现版 | `{"mode":"embed","watermark":"A053"}` | `{"mode":"extract","bit_count":32}` |
+| 实验鲁棒版 | `{"mode":"embed","watermark":"A053","step_db":"1.0"}` | `{"mode":"extract","payload_bytes":4,"step_db":"1.0","max_shift":64}` |
+
+鲁棒版的 `step_db` 是下拉选项对应的字符串，可取 `"1.0"`、`"1.5"`、`"2.0"`。嵌入报告记录 `payload_bytes` 和 `step_db`，提取时应使用相同值。提取报告还包含 `watermark_text`、`payload_hex`、`lag_samples`、`sync_score` 和 `max_shift`。发生同步或校验失败时返回 HTTP 422 与可读的 `error`，不会发放提取报告。
+
+响应的 `artifacts` 提供 WAV 和 JSON 的下载入口。结果保留一小时，同一服务一次处理一个请求。平台需发送 44.1 kHz 单声道 PCM16 WAV，单文件最多 6 MiB。响应格式和跨域约定见[算法接入规范](../docs/算法接入规范.md)。

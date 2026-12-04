@@ -1,5 +1,6 @@
 [
   "image_watermark.json",
   "audio_marker.json",
-  "group_53_a053_audio_watermark.json"
+  "group_53_a053_audio_watermark.json",
+  "group_53_a053_robust_watermark.json"
 ]
