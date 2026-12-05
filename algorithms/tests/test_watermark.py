@@ -5,8 +5,8 @@ import unittest
 import numpy as np
 from scipy.io import wavfile
 
-from src.dtcwt_transform import FRAME_SIZE
-from src.henon import HenonKey
+from src.dtcwt_transform import FRAME_SIZE, forward_frame_lowpasses
+from src.henon import HenonKey, mask_watermark
 from src.watermark import SAMPLE_RATE, embed_wav, extract_wav
 
 
@@ -58,6 +58,25 @@ class WavWatermarkTests(unittest.TestCase):
         self.assertFalse(np.array_equal(encoded, original))
         np.testing.assert_array_equal(encoded[embedded_length:], original[embedded_length:])
         np.testing.assert_array_equal(recovered, bits)
+
+    def test_center_calibration_reaches_the_half_bin_center_after_pcm16_rounding(self):
+        rng = np.random.default_rng(53)
+        bits = rng.integers(0, 2, size=32, dtype=np.uint8)
+        pcm = rng.integers(-16000, 16000, size=bits.size * FRAME_SIZE, dtype=np.int16)
+        delta = 0.2
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "original.wav"
+            marked = Path(directory) / "marked.wav"
+            wavfile.write(source, SAMPLE_RATE, pcm)
+            embed_wav(source, marked, bits, KEY, delta=delta, calibrate=True, calibration_margin=0.25)
+            _, encoded = wavfile.read(marked)
+            np.testing.assert_array_equal(extract_wav(marked, bits.size, KEY), bits)
+
+        frames = encoded.astype(np.float64).reshape(-1, FRAME_SIZE) / 32768
+        coefficients = forward_frame_lowpasses(frames)
+        energy = np.sum(np.abs(coefficients)**2, axis=1)  # FrCT preserves full-vector energy.
+        target_remainders = delta * (0.25 + 0.5 * mask_watermark(bits, KEY))
+        np.testing.assert_allclose(energy % delta, target_remainders, rtol=0, atol=delta * 0.01)
 
     def test_invalid_sample_rate_and_insufficient_capacity(self):
         with TemporaryDirectory() as directory:

@@ -20,6 +20,7 @@ from .quantization import _step, embed_bit, extract_bit
 
 SAMPLE_RATE = 44_100
 _PCM_SCALE = 32_768
+_CENTER_TOLERANCE = 0.01
 _EXTRACT_BATCH_SIZE = 128
 
 
@@ -58,7 +59,12 @@ def _calibrate_frame(frame, pyramid, lowpass, matrix, bit, delta, margin):
     lower = bit * delta / 2
     upper = lower + delta / 2
     remainder = energy % delta
-    if lower + margin <= remainder < upper - margin:
+    centered = margin == delta / 4
+    center = (lower + upper) / 2
+    if centered:
+        if abs(remainder - center) <= _CENTER_TOLERANCE * delta:
+            return frame
+    elif lower + margin <= remainder < upper - margin:
         return frame
 
     # Reanalysis of the cropped frame is linear before PCM rounding.
@@ -78,7 +84,8 @@ def _calibrate_frame(frame, pyramid, lowpass, matrix, bit, delta, margin):
             continue
         first = start + lower + margin
         last = start + upper - margin
-        for target in (np.clip(energy, first, last), (first + last) / 2):
+        targets = (start + center,) if centered else (np.clip(energy, first, last), (first + last) / 2)
+        for target in targets:
             discriminant = linear**2 + quadratic * (target - energy)
             if discriminant >= 0:
                 root = np.sqrt(discriminant)
@@ -91,8 +98,15 @@ def _calibrate_frame(frame, pyramid, lowpass, matrix, bit, delta, margin):
         if np.any((pcm < -_PCM_SCALE) | (pcm >= _PCM_SCALE)):
             continue
         candidate = pcm / _PCM_SCALE
-        if extract_bit(_frame_coefficients(candidate, matrix), delta) == bit:
+        coefficients_after_rounding = _frame_coefficients(candidate, matrix)
+        if centered:
+            remainder_after_rounding = np.vdot(coefficients_after_rounding, coefficients_after_rounding).real % delta
+            if abs(remainder_after_rounding - center) <= _CENTER_TOLERANCE * delta:
+                return candidate
+        elif extract_bit(coefficients_after_rounding, delta) == bit:
             return candidate
+    if centered:
+        raise ValueError("cannot reach the quantization center within 1% of the step in PCM16")
     raise ValueError("cannot reach the target bit with a PCM16 low-pass gain")
 
 
@@ -134,13 +148,13 @@ def embed_wav(
     calibrate: bool = False,
     calibration_margin: float = 0.025,
 ) -> None:
-    """Write one bit per frame, with an optional margin expressed as a fraction of delta."""
+    """Write one bit per frame. A calibration margin of 0.25 targets the half-bin center."""
     samples = _read_wav(source)
     encrypted = mask_watermark(bits, key)
     _check_capacity(encrypted.size, samples)
     delta = _step(delta)
-    if calibrate and not 0 <= calibration_margin < 0.25:
-        raise ValueError("calibration_margin must be in [0, 0.25)")
+    if calibrate and not 0 <= calibration_margin <= 0.25:
+        raise ValueError("calibration_margin must be in [0, 0.25]")
     margin = delta * calibration_margin if calibrate else None
     matrix = frct_matrix(LOWPASS_SIZE, alpha, a1=a1)
     end = encrypted.size * FRAME_SIZE
