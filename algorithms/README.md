@@ -2,7 +2,7 @@
 
 复现目标是实现论文 *An efficient watermarking algorithm for digital audio data in security applications*（Scientific Reports，2023）中的水印嵌入、盲提取和 MPI 并行处理。论文 DOI 为 [10.1038/s41598-023-45619-w](https://doi.org/10.1038/s41598-023-45619-w)。
 
-原复现版 ID 为 `group_53_a053_audio_watermark`，实验鲁棒版 ID 为 `group_53_a053_robust_watermark`。
+平台方法 ID 为 `group_53_a053_audio_watermark`。
 
 [原论文复现核查、完整实验覆盖与复跑命令](PAPER_REPRODUCTION.md)。
 
@@ -15,9 +15,10 @@
 | `requirements.txt` | 单核算法的 Python 依赖 |
 | `run_experiments.py` | 批量运行 SNR、BER 与三项鲁棒性对照 |
 | `src/mpi_watermark.py` | MPI 分帧嵌入、盲提取与计时 |
-| `api.py` | 用同一个 HTTP 接口处理两种方法，返回 WAV 与 JSON 报告 |
-| `src/robust_watermark.py` | 实验鲁棒版的 DCT 能量比、同步与盲提取 |
-| `run_robustness_comparison.py` | 对两种方法施加相同的压缩、移位和噪声 |
+| `api.py` | DTCWT–FrCT 的 HTTP 接口，返回 WAV 与 JSON 报告 |
+| `src/compensated_extract.py` | 命令行盲增益与帧偏移补偿，支持平方能量与 L2 范数提取 |
+| `run_paper_interpretations.py` | 滤波器、公式与能量定义对照，支持生成 L2 范数水印 WAV |
+| `run_paper_protocol.py` | 复跑论文表 7–16 的处理条件 |
 
 ## 单核模块验证
 
@@ -278,54 +279,6 @@ DTCWT 提取按最多 128 帧一批计算低频系数，各帧仍独立量化判
 
 [对齐对照、FrCT 消融、步长扫描与提取计时的原始记录](results/a053-reproduction-diagnostics.json)。
 
-### 实验性鲁棒水印
-
-该方案可通过命令行或平台的独立方法页面运行。两种方法的水印格式各自独立，请用与嵌入时相同的方法提取。
-
-实验方案以 2,048 采样点为一帧，在约 260–1,590 Hz 内交错选取两组 DCT 系数。它对两组频谱能量之比做分贝量化，同时保持两组合计的能量。相对能量对统一的音量缩放不敏感。帧同步通过 47 位固定同步字在音频开头附近估计，消息和 8 位校验值写入三遍，提取时合并三次判决。解码需要水印长度和与嵌入一致的步长，能直接从待检测 WAV 提取。
-
-从 `algorithms/` 运行，示例载荷为 4 个 UTF-8 字节。MP3 需先解码成 WAV。
-
-```bash
-python -m src.robust_watermark embed \
-  ../public/samples/group_53_a053_audio_watermark/input.wav marked-robust.wav --text A053
-ffmpeg -i marked-robust.wav -c:a libmp3lame -b:a 128k robust.mp3
-ffmpeg -i robust.mp3 robust-decoded.wav
-python -m src.robust_watermark extract robust-decoded.wav --bytes 4
-```
-
-嵌入与提取的 `--step-db` 默认均为 `1.0`，也可成对设为 `1.5` 或 `2.0`。提取默认在 ±64 采样点内搜索，可设为 `--max-shift 256`，上限为 512。扩大搜索会增加提取时间。4 字节载荷需要约 7.80 秒音频，且同步和载荷覆盖的帧需要有足够的频带能量。
-
-从五首此前的 60 秒替代曲目各取起点为 10、20、30、40 秒的 8 秒片段。每段对两种方案使用相同的 32 位随机载荷，并复用同样的 MP3 编解码、移位和白噪声设置。另用 *Aria* 的四段做补充验证。统计以整包正确数为主，发生校验失败或找不到同步时单独计为拒绝，并保留原始记录。
-
-五首曲目的结果如下。每个单元格是 20 段中整包正确的段数。两种方案载荷相同，原版从音频开头嵌入，实验版将载荷分散在约 7.80 秒内。
-
-| 处理 | A053 复现版 | 实验版 1.0 dB、±64 | 实验版 1.5 dB、±256 | 实验版 2.0 dB、±64 |
-| --- | ---: | ---: | ---: | ---: |
-| 无处理 | 20 | 20 | 20 | 20 |
-| MP3 128 kbps | 1 | 20 | 20 | 20 |
-| MP3 64 kbps | 1 | 16 | 20 | 20 |
-| MP3 32 kbps | 1 | 8 | 16 | 19 |
-| MP3 64 kbps 后右移 50 点 | 0 | 16 | 20 | 20 |
-| 右移 50 点 | 0 | 20 | 20 | 20 |
-| 左移 50 点 | 0 | 20 | 20 | 20 |
-| 右移 150 点 | 0 | 0 | 20 | 0 |
-| 30 dB 白噪声 | 6 | 20 | 19 | 19 |
-| 8 秒片段的 SNR 中位数（dB） | 60.47 | 36.91 | 33.53 | 30.74 |
-
-在 128 kbps 条件下，原版错 292/640 位（45.63%），三档实验版都正确恢复 640/640 位。32 kbps 下，实验版未正确恢复的片段均被拒绝，不能把这些片段计作零误码。20 段未加水印的对照在每个设置下均未误报。另在 *Aria* 四段音频上，三档实验版在三种单次 MP3 重编码条件下均恢复了全部载荷，但样本数不足以推广到其他音乐或编码器。
-
-默认 1.0 dB 兼顾音质与常见的 128 kbps 重编码。若目标是 64 kbps 或较大固定移位，1.5 dB 与 ±256 点搜索在本次样本上表现更好。2.0 dB 提高了 32 kbps 整包恢复率，代价是较低 SNR，最差片段为 25.87 dB。实验版容量低于原版，强压缩下仍可能丢包。固定同步字和 8 位校验只用于同步与检错。超出搜索范围的大裁剪、变速、重采样、其他编码器以及主观听感尚未验证。 [逐片段记录](results/a053-robustness-comparison.json)
-
-`wav_dir` 指向五首预处理 WAV 所在目录。以下示例复跑 1.0 dB 的对照，输出文件需使用新路径。
-
-```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python run_robustness_comparison.py \
-  --output robust-comparison.json \
-  "$wav_dir/jazz_60s.wav" "$wav_dir/pop_60s.wav" "$wav_dir/hip_60s.wav" \
-  "$wav_dir/rock_60s.wav" "$wav_dir/dance_60s.wav"
-```
-
 ### MPI 实验
 
 以下 MPI 计时记录于批量提取改动之前。
@@ -367,20 +320,15 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 mpirun -np 4 \
 
 ## 平台接入
 
-两个方法均已加入本组 Fork 的目录索引，使用同一个 FastAPI 服务。按[根目录 README](../README.md#6-启动与运行)启动后，在浏览器打开相应的前端方法。
+按[根目录 README](../README.md#6-启动与运行)启动前端和 FastAPI 服务后，打开 `/#/methods/group_53_a053_audio_watermark`。网页运行平方能量嵌入与盲提取，嵌入启用 PCM16 重建后校准，余量为 0.20。 [方法配置](../public/methods/group_53_a053_audio_watermark.json)
 
-| 方法 | 本机前端路径 | 方法配置 |
-| --- | --- | --- |
-| 原复现版 | `/#/methods/group_53_a053_audio_watermark` | [原复现版 JSON](../public/methods/group_53_a053_audio_watermark.json) |
-| 实验鲁棒版 | `/#/methods/group_53_a053_robust_watermark` | [鲁棒版 JSON](../public/methods/group_53_a053_robust_watermark.json) |
+接口为 `http://127.0.0.1:8000/process`。请求使用 `POST multipart/form-data`，包含 `audio` 文件、方法 ID `group_53_a053_audio_watermark`、JSON 字符串 `parameters`。可在 `http://127.0.0.1:8000/docs` 查看接口。
 
-接口地址为 `http://127.0.0.1:8000/process`。请求使用 `POST multipart/form-data`，包含 `audio` 文件、`method_id` 和 JSON 字符串 `parameters`。可在 `http://127.0.0.1:8000/docs` 查看接口。
-
-| 方法 | 嵌入参数示例 | 提取参数示例 |
-| --- | --- | --- |
-| 原复现版 | `{"mode":"embed","watermark":"A053"}` | `{"mode":"extract","bit_count":32}` |
-| 实验鲁棒版 | `{"mode":"embed","watermark":"A053","step_db":"1.0"}` | `{"mode":"extract","payload_bytes":4,"step_db":"1.0","max_shift":64}` |
-
-鲁棒版的 `step_db` 是下拉选项对应的字符串，可取 `"1.0"`、`"1.5"`、`"2.0"`。嵌入报告记录 `payload_bytes` 和 `step_db`，提取时应使用相同值。提取报告还包含 `watermark_text`、`payload_hex`、`lag_samples`、`sync_score` 和 `max_shift`。发生同步或校验失败时返回 HTTP 422 与可读的 `error`，不会发放提取报告。
+| 操作 | 参数示例 |
+| --- | --- |
+| 嵌入 | `{"mode":"embed","watermark":"A053"}` |
+| 提取 | `{"mode":"extract","bit_count":32}` |
 
 响应的 `artifacts` 提供 WAV 和 JSON 的下载入口。结果保留一小时，同一服务一次处理一个请求。平台需发送 44.1 kHz 单声道 PCM16 WAV，单文件最多 6 MiB。响应格式和跨域约定见[算法接入规范](../docs/算法接入规范.md)。
+
+原格式的盲补偿及 L2 范数候选通过命令行复跑，详见[论文复现核查](PAPER_REPRODUCTION.md#复跑)。
