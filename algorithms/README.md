@@ -13,6 +13,7 @@
 | `src/` | Henon 映射、DTCWT、FrCT、能量量化、水印嵌入与盲提取 |
 | `tests/` | 变换参考矩阵、正逆变换与无攻击 WAV 水印闭环测试 |
 | `requirements.txt` | 单核算法的 Python 依赖 |
+| `prepare_experiment_audio.py` | 从本地原始曲目生成五首实验 WAV，并核对历史输入 |
 | `run_experiments.py` | 批量运行 SNR、BER 与三项鲁棒性对照 |
 | `src/mpi_watermark.py` | MPI 分帧嵌入、盲提取与计时 |
 | `api.py` | DTCWT–FrCT 的 HTTP 接口，返回 WAV 与 JSON 报告 |
@@ -94,13 +95,6 @@ print(f"BER = {ber:.2%}")
 
 输入使用 44.1 kHz 单声道 PCM16 WAV。按统一的水印种子和密钥比较默认嵌入、0.025 步长余量和 0.20 步长余量。每个输入在同一进程内完成 WAV 嵌入和提取，`--workers` 只并行运行不同实验，正式计时请使用 MPI 入口。MP3 重编码需要安装带 `libmp3lame` 的 FFmpeg。
 
-```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python run_experiments.py \
-  --workers 4 --output /tmp/a053-comparison path/to/jazz.wav path/to/rock.wav
-```
-
-输出目录包含带水印 WAV 和 `results.json`，记录每种设置的无攻击 BER、SNR 与处理后的 BER。输入源如果是 MP3，WAV 已经带有一次有损编码的影响，因此 MP3 测试表示再次编码。
-
 本次对照使用五首 CC BY 4.0 曲目，每首裁剪 60 秒，转为 44.1 kHz 单声道 PCM16。每首嵌入 5,444 位，表中 BER 为五首的平均值。
 
 | 风格 | 曲目来源 | 裁剪起点 |
@@ -118,6 +112,36 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python run_experiments.py \
 | 校准余量 0.20 | 0.00% | 33.41–50.41 dB | 10.45% | 47.42% | 40.10% |
 
 0.20 余量在两种校准设置中保留了较低的加噪和移位误码。2023 年论文表 12 的 128 kbps MP3 BER 为 0%，目前的替代音乐和实现仍与该结果有明显差距。[2023 年论文](https://doi.org/10.1038/s41598-023-45619-w)
+
+#### 准备五首实验音频
+
+从上表的公开曲目页面取得原始 MP3。下载到本地后，用 Python 3.12 和可在终端运行的 `ffmpeg`，从 `algorithms/` 执行。下面是 PowerShell 示例，请将引号内的路径换成自己的文件位置。输出目录需使用新路径。 [原始文件名、许可与历史 SHA-256](five_music_sources.json)
+
+```powershell
+python prepare_experiment_audio.py --jazz "test_results/source_audio/Anticipating Gold.mp3" --pop "test_results/source_audio/Afterglow.mp3" --hip "test_results/source_audio/Final Chapter.mp3" --rock "test_results/source_audio/Take the Lead.mp3" --dance "test_results/source_audio/Dance Dance.mp3" --output test_results/prepared_audio
+```
+
+脚本按表中的起点生成 `jazz_60s.wav`、`pop_60s.wav`、`hip_60s.wav`、`rock_60s.wav` 和 `dance_60s.wav`。流行曲目的 `-ss 0.52` 在 FFmpeg 输入参数 `-i` 前，沿用历史文件的裁剪方式。每份 WAV 应包含 2,646,000 个采样点。报告 `preparation.json` 记录 FFmpeg 版本，并分别核对原始文件、输出 WAV 和 PCM 采样的 SHA-256。
+
+- `wav_matches_reference` 为 `true` 时，输出 WAV 与历史实验输入逐字节相同。
+- 如果 WAV 哈希不同但 `pcm_matches_reference` 为 `true`，表示实验使用的采样逐点一致，文件头等封装信息存在差异。
+- 如果 PCM 哈希也不同，可以用这些文件重新测量 BER 和 SNR，并把它们作为一组新的实验结果。若要对照历史输入，先检查原始文件哈希、曲目版本及 FFmpeg 版本。
+
+准备完成后，在同一目录运行批量对照。输入来自 MP3，因此鲁棒性测试中的 MP3 往返是一次新的有损编码。
+
+```powershell
+$wav = Get-ChildItem "test_results/prepared_audio/*_60s.wav" | Select-Object -ExpandProperty FullName
+python run_experiments.py --workers 2 --output test_results/five_music_run $wav
+```
+
+如果使用 Bash，可用通配符选择这五份 WAV。
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python run_experiments.py \
+  --workers 2 --output test_results/five_music_run test_results/prepared_audio/*_60s.wav
+```
+
+实验目录包含带水印 WAV 和 `results.json`，记录每种设置的无处理 BER、SNR 和各项处理后的 BER。
 
 ### 帧对齐与量化步长对照
 

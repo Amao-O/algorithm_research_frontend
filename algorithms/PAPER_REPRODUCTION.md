@@ -64,7 +64,7 @@
 
 ## 复跑
 
-从 `algorithms/` 执行。已有档案由 `run_experiments.py` 从相同源 WAV、相同水印种子生成，`marked_dir` 存有对应的 `<stem>_baseline.wav` 和 `<stem>_margin_0200.wav`。生成的 WAV 可保存在本地实验目录。输出 JSON 需要用新路径。
+从 `algorithms/` 执行。先按[素材准备说明](README.md#准备五首实验音频)生成并核对五首替代曲目的 WAV，用 `wav_dir` 指向这些文件所在目录。再运行 `run_experiments.py` 生成带水印 WAV。令 `marked_dir` 指向包含 `<stem>_baseline.wav` 和 `<stem>_margin_0200.wav` 的实验输出目录。生成的 WAV 可保存在本地实验目录。输出 JSON 需要用新路径。
 
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python run_paper_protocol.py \

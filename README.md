@@ -170,6 +170,7 @@ Windows CMD 下的 Python 测试命令为 `.venv\Scripts\python.exe -m unittest 
 ## 9. 附加文档
 
 - [算法实现、接口及实验命令](algorithms/README.md)
+- [五首实验曲目的素材准备与哈希核对](algorithms/README.md#准备五首实验音频)
 - [论文复现核查与实验局限](algorithms/PAPER_REPRODUCTION.md)
 - [本组算法代码与依赖文件](algorithms/)
 - [DTCWT–FrCT 方法配置](public/methods/group_53_a053_audio_watermark.json)
