@@ -152,10 +152,11 @@ def _attack_metrics(path, attack, rate, reference, bits, alpha, delta=0.2):
     return result
 
 
-def compensated_metrics(path, bits, alpha, delta, max_shift):
+def compensated_metrics(path, bits, alpha, delta, max_shift, *, lag_hint=0, max_tail_loss=None, refine_gain=False):
     try:
         result = extract_compensated_wav(
             path, bits.size, _KEY, alpha=alpha, delta=delta, max_shift=max_shift,
+            lag_hint=lag_hint, max_tail_loss=max_tail_loss, refine_gain=refine_gain,
         )
     except ValueError as exc:
         return {"unavailable": str(exc)}

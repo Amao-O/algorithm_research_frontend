@@ -31,6 +31,10 @@ _ENCODINGS = {
 _SHINE_GUARDED = "shine_128_guarded"
 _SHINE_PADDING = 2048
 _SHINE_DELAY = 528
+_DECODERS = {
+    "refined": {"max_shift": _SEARCH, "refine_gain": True},
+    "shine_delay": {"max_shift": _SEARCH, "lag_hint": _SHINE_DELAY, "max_tail_loss": 4},
+}
 _FRAME_TYPES = ("quiet", "rapid_rms_change", "other")
 _CSV_HEADER = (
     "track", "profile", "encoding", "frame_index", "frame_type", "source_rms_dbfs",
@@ -108,7 +112,7 @@ def _frame_report(source, marked, decoded, encrypted, info, matrix, csv_writer, 
     }
 
 
-def _encode_study(path, profile, label, audio, marked_path, marked, bits, encrypted, matrix, writer):
+def _encode_study(path, profile, label, audio, marked_path, marked, bits, encrypted, matrix, writer, decoders):
     destination = marked_path.with_stem(marked_path.stem + f"-{label}")
     mp3_input = marked_path
     encoding = label
@@ -128,6 +132,18 @@ def _encode_study(path, profile, label, audio, marked_path, marked, bits, encryp
         "sample_count_difference": decoded.size - marked.size,
         "blind": compensated_metrics(destination, bits, _ALPHA, _DELTA, _SEARCH),
     }
+
+    trials = [name for name in decoders if name != "shine_delay" or label == "shine_128"]
+    if trials:
+        estimates = result["experimental_decoders"] = {}
+        for name in trials:
+            estimate = compensated_metrics(destination, bits, _ALPHA, _DELTA, **_DECODERS[name])
+            if "wrong_bits" in estimate:
+                estimate["frames"] = _frame_report(
+                    audio, marked, decoded, encrypted, estimate, matrix, None,
+                    (path.name, profile, label),
+                )
+            estimates[name] = estimate
 
     # The reference is used for diagnostics only. It is never passed to the blind extractor.
     try:
@@ -159,7 +175,7 @@ def _encode_study(path, profile, label, audio, marked_path, marked, bits, encryp
     return result
 
 
-def _study(path, marked_dir, encodings, csv_dir):
+def _study(path, marked_dir, encodings, csv_dir, profiles, decoders):
     audio = _read_wav(path)
     bits = np.random.default_rng(_WATERMARK_SEED).integers(0, 2, size=audio.size // FRAME_SIZE, dtype=np.uint8)
     encrypted = mask_watermark(bits, _KEY)
@@ -170,9 +186,8 @@ def _study(path, marked_dir, encodings, csv_dir):
     }
     with TemporaryDirectory() as scratch:
         folder = Path(scratch)
-        for profile, margin in _PROFILES.items():
-            if marked_dir is not None and profile != "margin_0200":
-                continue
+        for profile in profiles:
+            margin = _PROFILES[profile]
             marked_path = folder / f"{path.stem}-{profile}.wav"
             if marked_dir is not None:
                 # Leave the archived file untouched and keep transcode artifacts in scratch.
@@ -204,12 +219,12 @@ def _study(path, marked_dir, encodings, csv_dir):
             for label in encodings:
                 args = (path, profile, label, audio, marked_path, marked, bits, encrypted, matrix)
                 if csv_dir is None:
-                    profile_result["encodings"][label] = _encode_study(*args, None)
+                    profile_result["encodings"][label] = _encode_study(*args, None, decoders)
                 else:
                     with (csv_dir / f"{path.stem}-{profile}-{label}.csv").open("x", newline="") as stream:
                         writer = csv.writer(stream)
                         writer.writerow(_CSV_HEADER)
-                        profile_result["encodings"][label] = _encode_study(*args, writer)
+                        profile_result["encodings"][label] = _encode_study(*args, writer, decoders)
             result["profiles"][profile] = profile_result
     return result
 
@@ -225,11 +240,15 @@ def main():
     parser.add_argument("--marked-dir", type=Path, help="use archived <stem>_margin_0200.wav files instead of embedding")
     parser.add_argument("--encoding", action="append", choices=(*_ENCODINGS, _SHINE_GUARDED),
                         help="select encoder settings; repeatable")
+    parser.add_argument("--profile", action="append", choices=_PROFILES, help="select embedding modes; repeatable")
+    parser.add_argument("--decoder", action="append", choices=_DECODERS, help="add experimental decoder; repeatable")
     parser.add_argument("--frames-csv", action="store_true", help="also write individual frame measurements")
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers must be positive")
+    if args.marked_dir is not None and set(args.profile or ()) - {"margin_0200"}:
+        parser.error("--marked-dir only supports the margin_0200 profile")
     if len({path.stem for path in args.wav}) != len(args.wav):
         parser.error("input WAV names must be distinct")
     encodings = tuple(dict.fromkeys(args.encoding)) if args.encoding else tuple(_ENCODINGS)
@@ -238,7 +257,9 @@ def main():
     if args.frames_csv:
         csv_dir = args.output / "frames"
         csv_dir.mkdir()
-    jobs = [(path, args.marked_dir, encodings, csv_dir) for path in args.wav]
+    profiles = ("margin_0200",) if args.marked_dir is not None else tuple(dict.fromkeys(args.profile or _PROFILES))
+    decoders = tuple(dict.fromkeys(args.decoder or ()))
+    jobs = [(path, args.marked_dir, encodings, csv_dir, profiles, decoders) for path in args.wav]
     tracks = []
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for case in pool.map(_worker, jobs):
@@ -258,6 +279,7 @@ def main():
             for label in encodings
         },
         "archived_embedding": args.marked_dir is not None,
+        "experimental_decoder_settings": {name: _DECODERS[name] for name in decoders},
         "tracks": tracks,
     }
     (args.output / "results.json").write_text(json.dumps(report, indent=2) + "\n")

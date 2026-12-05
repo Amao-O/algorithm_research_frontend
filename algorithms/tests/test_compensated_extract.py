@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 from scipy.io import wavfile
 
-from src.compensated_extract import _scores, extract_compensated_wav
+from src.compensated_extract import _refine_gain, _scores, extract_compensated_wav
 from src.dtcwt_transform import FRAME_SIZE
 from src.henon import HenonKey
 from src.watermark import SAMPLE_RATE, embed_wav
@@ -41,3 +41,32 @@ class CompensatedExtractionTests(unittest.TestCase):
         self.assertEqual(result.first_bit, 1)
         self.assertAlmostEqual(result.gain, 0.91, places=3)
         np.testing.assert_array_equal(result.bits, bits[1:])
+
+    def test_known_codec_delay_returns_only_intact_bits_after_tail_loss(self):
+        rng = np.random.default_rng(53)
+        bits = rng.integers(0, 2, size=160, dtype=np.uint8)
+        pcm = rng.integers(-11000, 11000, size=bits.size * FRAME_SIZE, dtype=np.int16)
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / "original.wav"
+            marked = Path(folder) / "marked.wav"
+            attacked = Path(folder) / "attacked.wav"
+            wavfile.write(source, SAMPLE_RATE, pcm)
+            embed_wav(source, marked, bits, _KEY, calibrate=True, calibration_margin=0.20)
+            _, marked_pcm = wavfile.read(marked)
+            delayed = np.pad(marked_pcm, (528, 0))[:pcm.size - 500]
+            wavfile.write(attacked, SAMPLE_RATE, np.rint(1.12 * delayed).astype(np.int16))
+            with self.assertRaisesRegex(ValueError, "capacity"):
+                extract_compensated_wav(attacked, bits.size, _KEY, lag_hint=528)
+
+            result = extract_compensated_wav(
+                attacked, bits.size, _KEY, lag_hint=528, max_tail_loss=3,
+            )
+        self.assertEqual(result.lag_samples, 528)
+        self.assertEqual(result.first_bit, 0)
+        self.assertAlmostEqual(result.gain, 1.12, delta=0.002)
+        np.testing.assert_array_equal(result.bits, bits[:-3])
+
+    def test_gain_refinement_finds_the_nearby_quantization_centers(self):
+        expected_gain = 0.9507
+        centers = 0.05 + 0.1 * np.arange(1, 200)
+        self.assertAlmostEqual(_refine_gain(centers * expected_gain**2, 0.95, 0.2), expected_gain, places=4)

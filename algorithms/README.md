@@ -247,6 +247,29 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python run_compensation_study.py \
 
 [逐曲目汇总](results/a053-compensation-followup.json)
 
+### 增益细化与编码器延迟先验
+
+保留原水印和原盲补偿模式。可选的 `--refine-gain` 在盲估增益的 ±0.0015 内，用最多 8,192 个完整帧重新打分。五首 60 秒样本经 LAME 128 kbps 往返后，总误码从 3,050/27,220 位（11.20%）降为 2,867/27,220 位（10.53%）。低频能量最高的四分之一帧从 1,994/6,805 位（29.30%）降为 1,828/6,805 位（26.86%）。改善主要来自嘻哈样本，舞曲多错 9 位。短片段的 LAME 128 kbps 只少错 4 位，64 kbps 反而多错 9 位，因此细化保持为可选项。
+
+libshine 模式存在 528 点前置延迟。没有延迟先验的 ±640 点搜索虽能对齐 DTCWT 帧，但 12 段中有 7 段选成 +42 或 −444 点。这两个偏移分别与 +528 相差 1 或 2 个水印帧。量化中心评分对编码位值不敏感，因而无法用它区分相差整帧的起点。即使另留一组帧验证评分，错误起点的 BER 仍接近 50%。
+
+使用这次 FFmpeg/libshine 配置测得的 528 点作先验，并只在其附近 ±12 点搜索时，12 段中 11 段得到结果。所有成功片段均估计为 +528 点，输出的 7,454 位中错 100 位（1.34%）；舞曲仍未通过评分。11 段共损失 23 个尾帧，尾帧和被拒绝片段均未计入 BER。该方式直接处理现有解码 WAV，无需重编码或补零，但要求编解码延迟已有可信估计。
+
+```bash
+python -m src.compensated_extract decoded.wav --bits 5444 --refine-gain
+python -m src.compensated_extract shine.wav --bits 725 --lag-hint 528 --max-shift 12 --max-tail-loss 4
+```
+
+`--bits` 指原始载荷总位数，用于重建 Henon 掩码。结果通过 `missing_prefix_bits` 和 `missing_tail_bits` 显示缺失位数，`bits` 仅含完整帧。如果想复跑编码器对照，从 `algorithms/` 执行以下命令，输入应为预处理的 44.1 kHz 单声道 PCM16 WAV。
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python run_compensation_study.py \
+  --profile margin_0200 --decoder refined --decoder shine_delay \
+  --output ./decoder-study "$clips_dir/"*.wav
+```
+
+[逐曲目数据和宽搜索对照](results/a053-compensation-refinement.json)
+
 ### 批量提取计时
 
 DTCWT 提取按最多 128 帧一批计算低频系数，各帧仍独立量化判决。取同一份 60 秒爵士水印 WAV，对比逐帧和批处理两种实现。在 OpenBLAS 与 OpenMP 各限 1 线程时，预解码 WAV，计量 5,444 帧的提取核心进程 CPU 时间。每种实现各跑 3 次，时间中位数由 16.03 秒降至 0.287 秒，约 56 倍，恢复比特逐位相同。此计时不含 WAV I/O、嵌入和 MPI 通讯。平台 8 秒素材另用 Open MPI 5.0.7 验证 1 和 2 进程，两次均恢复 725/725 位，WAV 的 SHA-256 相同。
