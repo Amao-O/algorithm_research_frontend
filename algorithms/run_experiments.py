@@ -17,6 +17,7 @@ from scipy import __version__ as scipy_version
 from scipy.io import wavfile
 from scipy.signal import correlate
 
+from src.compensated_extract import extract_compensated_wav
 from src.dtcwt_transform import FRAME_SIZE
 from src.henon import HenonKey
 from src.watermark import embed_wav, extract_wav
@@ -151,13 +152,32 @@ def _attack_metrics(path, attack, rate, reference, bits, alpha, delta=0.2):
     return result
 
 
+def compensated_metrics(path, bits, alpha, delta, max_shift):
+    try:
+        result = extract_compensated_wav(
+            path, bits.size, _KEY, alpha=alpha, delta=delta, max_shift=max_shift,
+        )
+    except ValueError as exc:
+        return {"unavailable": str(exc)}
+    first = result.first_bit
+    expected = bits[first : first + result.bits.size]
+    return {
+        **_bit_errors(result.bits, expected),
+        "compared_bits": result.bits.size,
+        "first_bit": first,
+        "lag_samples": result.lag_samples,
+        "gain": result.gain,
+        "score": result.score,
+    }
+
+
 def _sha256(path):
     with path.open("rb") as stream:
         return file_digest(stream, "sha256").hexdigest()
 
 
 def _run_case(job):
-    source, output_dir, mode, alpha, delta = job
+    source, output_dir, mode, alpha, delta, blind_shift = job
     margin = _MODES[mode]
     output = output_dir / f"{source.stem}_{mode}.wav"
     result = {
@@ -200,7 +220,10 @@ def _run_case(job):
             attacked = Path(scratch) / f"{attack}.wav"
             try:
                 _simulate_attack(output, attacked, attack, rate, marked)
-                result["attacks"][attack] = _attack_metrics(attacked, attack, rate, marked, bits, alpha, delta)
+                metrics = _attack_metrics(attacked, attack, rate, marked, bits, alpha, delta)
+                if blind_shift is not None:
+                    metrics["blind_compensation"] = compensated_metrics(attacked, bits, alpha, delta, blind_shift)
+                result["attacks"][attack] = metrics
             except (ValueError, OSError, subprocess.CalledProcessError) as exc:
                 result["attacks"][attack] = {"error": str(exc)}
     return result
@@ -214,7 +237,10 @@ def main():
     parser.add_argument("--mode", choices=_MODES, action="append", help="repeat to select modes; default: all")
     parser.add_argument("--alpha", type=float, default=0.2, help="FrCT order; use 0 for the identity control")
     parser.add_argument("--delta", type=float, default=0.2, help="energy quantization step")
+    parser.add_argument("--blind-shift", type=int, help="test blind compensation with a shift search up to 64 samples")
     args = parser.parse_args()
+    if args.blind_shift is not None and not 0 <= args.blind_shift <= 64:
+        parser.error("--blind-shift must be between 0 and 64")
     if not np.isfinite(args.delta) or args.delta <= 0:
         parser.error("--delta must be positive and finite")
     if not np.isfinite(args.alpha):
@@ -225,7 +251,10 @@ def main():
         parser.error("input WAV names must be distinct")
     args.output.mkdir(parents=True, exist_ok=False)
     modes = list(dict.fromkeys(args.mode)) if args.mode else _MODES
-    jobs = [(path, args.output, mode, args.alpha, args.delta) for path in args.wav for mode in modes]
+    jobs = [
+        (path, args.output, mode, args.alpha, args.delta, args.blind_shift)
+        for path in args.wav for mode in modes
+    ]
     results = []
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for result in pool.map(_run_case, jobs):
@@ -256,6 +285,8 @@ def main():
         "a1": 0.16,
         "results": results,
     }
+    if args.blind_shift is not None:
+        report["blind_shift_samples"] = args.blind_shift
     (args.output / "results.json").write_text(json.dumps(report, indent=2) + "\n")
     return int(any(
         "error" in case or any("error" in attack for attack in case.get("attacks", {}).values())
