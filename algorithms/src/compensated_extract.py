@@ -38,13 +38,13 @@ def _energies(frames, matrix):
     return values
 
 
-def _scores(energy, gains, delta):
+def _scores(energy, gains, delta, gain_power=2):
     # Both quarter-bin centers give +1, regardless of the encoded bit.
-    phase = (4 * np.pi / delta) * energy[..., None, :] / gains[:, None]**2
+    phase = (4 * np.pi / delta) * energy[..., None, :] / gains[:, None]**gain_power
     return -np.mean(np.cos(phase), axis=-1)
 
 
-def _fit(samples, bit_count, lag_hint, max_shift, matrix, delta):
+def _fit(samples, bit_count, lag_hint, max_shift, matrix, delta, energy_norm):
     min_lag = lag_hint - max_shift
     max_lag = lag_hint + max_shift
     first = (max(0, -min_lag) + FRAME_SIZE - 1) // FRAME_SIZE
@@ -56,40 +56,43 @@ def _fit(samples, bit_count, lag_hint, max_shift, matrix, delta):
     starts = np.linspace(first, end - 1, count, dtype=int) * FRAME_SIZE
     windows = np.lib.stride_tricks.sliding_window_view(samples, FRAME_SIZE)
     lags = np.arange(min_lag, max_lag + 1)
+    gain_power = 1 if energy_norm else 2
     scores = np.empty((lags.size, _GAINS.size))
     frame_energies = np.empty((lags.size, count))
     for row in range(0, lags.size, 8):
         batch = lags[row : row + 8]
         positions = (starts[None, :] + batch[:, None]).ravel()
         energy = _energies(windows[positions], matrix).reshape(batch.size, count)
+        if energy_norm:
+            np.sqrt(energy, out=energy)
         frame_energies[row : row + batch.size] = energy
-        scores[row : row + batch.size] = _scores(energy, _GAINS, delta)
+        scores[row : row + batch.size] = _scores(energy, _GAINS, delta, gain_power)
 
     row, column = np.unravel_index(scores.argmax(), scores.shape)
     lo = _GAINS[max(0, column - 1)]
     hi = _GAINS[min(_GAINS.size - 1, column + 1)]
     fine_gains = np.linspace(lo, hi, 21)
-    fine_scores = _scores(frame_energies[row], fine_gains, delta)
+    fine_scores = _scores(frame_energies[row], fine_gains, delta, gain_power)
     best = int(fine_scores.argmax())
     if fine_scores[best] < _MIN_SCORE:
         raise ValueError("watermark energy is too far from a quantization center for reliable compensation")
     return int(lags[row]), float(fine_gains[best]), float(fine_scores[best])
 
 
-def _refine_gain(energy, initial_gain, delta):
+def _refine_gain(energy, initial_gain, delta, gain_power=2):
     # Keep the search near the existing estimate to avoid a different gain alias.
     low = max(_GAINS[0], initial_gain - 0.0015)
     high = min(_GAINS[-1], initial_gain + 0.0015)
     gains = np.linspace(low, high, 121)
     positions = np.linspace(0, energy.size - 1, min(8192, energy.size), dtype=int)
-    scores = _scores(energy[positions], gains, delta)
+    scores = _scores(energy[positions], gains, delta, gain_power)
     best = int(scores.argmax())
     return float(gains[best]) if scores[best] >= _MIN_SCORE else initial_gain
 
 
 def extract_compensated_wav(
     source, bit_count: int, key: HenonKey, *, delta=0.2, alpha=0.2, a1=0.16, max_shift=12,
-    lag_hint=0, max_tail_loss=None, refine_gain=False,
+    lag_hint=0, max_tail_loss=None, refine_gain=False, energy_norm=False,
 ) -> CompensatedResult:
     """Extract intact bits and report their first original index (zero-based)."""
     bit_count = index(bit_count)
@@ -113,16 +116,19 @@ def extract_compensated_wav(
     if bit_count > capacity + (max_tail_loss or 0):
         raise ValueError("watermark length exceeds WAV frame capacity")
     matrix = frct_matrix(LOWPASS_SIZE, alpha, a1=a1)
-    lag, gain, score = _fit(samples, bit_count, lag_hint, max_shift, matrix, delta)
+    lag, gain, score = _fit(samples, bit_count, lag_hint, max_shift, matrix, delta, energy_norm)
     first = (max(0, -lag) + FRAME_SIZE - 1) // FRAME_SIZE
     end = min(bit_count, (samples.size - lag) // FRAME_SIZE)
     if max_tail_loss is not None and bit_count - end > max_tail_loss:
         raise ValueError("decoded WAV has more missing tail frames than allowed")
     frames = samples[first * FRAME_SIZE + lag : end * FRAME_SIZE + lag].reshape(-1, FRAME_SIZE)
     energy = _energies(frames, matrix)
+    gain_power = 1 if energy_norm else 2
+    if energy_norm:
+        np.sqrt(energy, out=energy)
     if refine_gain:
-        gain = _refine_gain(energy, gain, delta)
-    energy /= gain**2
+        gain = _refine_gain(energy, gain, delta, gain_power)
+    energy /= gain**gain_power
     encoded = np.remainder(energy, delta) >= delta / 2
     mask = mask_watermark(np.zeros(bit_count, dtype=np.uint8), key)
     bits = encoded.astype(np.uint8) ^ mask[first:end]
@@ -138,12 +144,14 @@ def main():
     parser.add_argument("--lag-hint", type=int, default=0, help="expected signed offset, e.g. known encoder delay")
     parser.add_argument("--max-tail-loss", type=int, help="allow this many missing tail frames (0–32)")
     parser.add_argument("--refine-gain", action="store_true", help="refine the gain using up to 8192 frames")
+    parser.add_argument("--energy-norm", action="store_true", help="match experimental L2-norm embedding")
     args = parser.parse_args()
     key = HenonKey(a=1.4, b=0.3, c=0.2, d=0.4, x0=0.3, y0=0.5)
     try:
         result = extract_compensated_wav(
             args.wav, args.bits, key, delta=args.delta, max_shift=args.max_shift,
             lag_hint=args.lag_hint, max_tail_loss=args.max_tail_loss, refine_gain=args.refine_gain,
+            energy_norm=args.energy_norm,
         )
     except (ValueError, OSError) as exc:
         parser.exit(1, f"{exc}\n")

@@ -4,6 +4,8 @@
 
 原复现版 ID 为 `group_53_a053_audio_watermark`，实验鲁棒版 ID 为 `group_53_a053_robust_watermark`。
 
+[原论文复现核查、完整实验覆盖与复跑命令](PAPER_REPRODUCTION.md)。
+
 ## 代码目录
 
 | 路径 | 用途 |
